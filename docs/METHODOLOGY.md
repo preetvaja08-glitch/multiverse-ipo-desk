@@ -31,7 +31,7 @@ The same text appears on the site under **F4 Method & Sources**. This version ad
 - **Not found, left blank (11):** Tenneco Clean Air, Clean Max, Horizon Industrial Parks, Bonfiglioli, LEAP India, Shadowfax, CMPDI, Symbiotec, Lalithaa Jewellery, Kalpataru, Milky Mist. For these, no filled-in document could be retrieved. Each carries a flag on its card.
 
 ### One joint RHP
-Every BRLM on a deal signs the same red herring prospectus. There is one Basis for Offer Price per IPO, agreed by the whole syndicate, not one valuation per bank. The league table gives each bank full credit for every deal it worked on (the usual league-table convention), with a toggle to split each deal equally across its banks.
+Every BRLM on a deal signs the same red herring prospectus. There is one Basis for Offer Price per IPO, agreed by the whole syndicate, not one valuation per bank. By default the league table splits each deal's issue size equally between its BRLMs, so bank totals add up to the money raised. A toggle shows full credit (every bank credited with the whole deal), which overstates totals.
 
 ## Returns
 - **Day 1** = listing-day close ÷ issue price − 1, on NSE (BSE for the two BSE-only names).

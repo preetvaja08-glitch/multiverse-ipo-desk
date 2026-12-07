@@ -22,7 +22,7 @@
    {
     "title": "One joint RHP",
     "paras": [
-     "An Indian IPO has a single red herring prospectus. Every book-running lead manager signs it together, and the 'Basis for Offer Price' section is agreed by the whole syndicate. So there is one valuation per deal, not one per bank. The BRLM league table credits each bank with the full issue size of every deal it worked on (full credit to each bookrunner), and a toggle switches to an equal split between the banks on each deal."
+     "An Indian IPO has a single red herring prospectus. Every book-running lead manager signs it together, and the 'Basis for Offer Price' section is agreed by the whole syndicate. So there is one valuation per deal, not one per bank. The BRLM league table splits each deal's issue size equally between its BRLMs, so the column adds up to the money actually raised. A toggle shows full credit (every bank credited with the whole deal) for comparison."
     ]
    },
    {

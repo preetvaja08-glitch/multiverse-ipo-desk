@@ -3,10 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Multiverse IPO Desk</title>
-<meta name="description" content="A free terminal for tracking India's largest mainboard IPOs since January 2025, by The Market Multiverse.">
-<meta property="og:title" content="Multiverse IPO Desk">
+<title>Multiverse IPO Desk · India's 50 largest IPOs since 2025 | The Market Multiverse</title>
+<meta name="description" content="A live, fully sourced tracker of India's 50 largest mainboard IPOs since January 2025: issue terms, fresh vs OFS, NSE subscription books, BRLM league table, RHP peer valuations and returns vs the Nifty 50. By The Market Multiverse.">
+<link rel="canonical" href="https://multiverse-ipo-desk.netlify.app/">
+<meta name="theme-color" content="#0B0F17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Market Multiverse">
+<meta property="og:url" content="https://multiverse-ipo-desk.netlify.app/">
+<meta property="og:title" content="Multiverse IPO Desk · India's 50 largest IPOs since 2025">
 <meta property="og:description" content="India's 50 largest mainboard IPOs since Jan 2025: books, syndicates, RHP valuations and after-market returns vs the Nifty.">
+<meta property="og:image" content="https://multiverse-ipo-desk.netlify.app/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Multiverse IPO Desk: 50 IPOs, ₹2.56 lakh crore raised, 62% via OFS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Multiverse IPO Desk · India's 50 largest IPOs since 2025">
+<meta name="twitter:description" content="Books, syndicates, RHP valuations and after-market returns vs the Nifty, every number sourced.">
+<meta name="twitter:image" content="https://multiverse-ipo-desk.netlify.app/assets/og-card.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230B0F17'/%3E%3Crect x='3' y='9' width='2' height='4' fill='%23F5A524'/%3E%3Crect x='7' y='6' width='2' height='7' fill='%23F5A524'/%3E%3Crect x='11' y='3' width='2' height='10' fill='%23F5A524'/%3E%3C/svg%3E">
 <style>
 :root { --font-sans: "Inter","Segoe UI",system-ui,-apple-system,sans-serif; --font-serif: Georgia,"Times New Roman",serif; }
@@ -45,7 +58,9 @@ html, body { margin: 0; background: #0B0F17; }
 .mna-take b { color: var(--tx); font-weight: 600; font-family: var(--mono); }
 
 /* kpis */
-.mna-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 1px; background: var(--ln); border: 1px solid var(--ln); }
+.mna-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--ln); border: 1px solid var(--ln); }
+@container (min-width: 640px) { .mna-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container (min-width: 1500px) { .mna-kpis { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
 .mna-kpi { background: var(--p1); padding: 10px 12px; min-height: 92px; display: flex; flex-direction: column; gap: 4px; }
 .mna-kpi .v { font-family: var(--font-serif); font-weight: 400; font-size: 25px; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--tx); }
 .mna-kpi .s { font-family: var(--mono); font-size: 11px; color: var(--mu); }
@@ -216,9 +231,9 @@ html, body { margin: 0; background: #0B0F17; }
 <div class="mna" id="mna">
   <header class="mna-top">
     <div class="mna-brand">MULTIVERSE IPO DESK<span>by The Market Multiverse · NSE/BSE mainboard IPOs since Jan 2025 · the 50 largest by issue size</span></div>
-    <div class="mna-asof"><span>DATA AS OF <b id="asof-data">—</b></span><span>PRICES <b id="asof-px">—</b></span><a class="mna-dl" id="csv-dl" href="data/ipo-desk.csv" download="multiverse-ipo-desk.csv">⇩ CSV</a></div>
+    <div class="mna-asof"><span>DATA AS OF <b id="asof-data">08-DEC-26</b></span><span>PRICES <b id="asof-px">—</b></span><a class="mna-dl" id="csv-dl" href="data/ipo-desk.csv" download="multiverse-ipo-desk.csv">⇩ CSV</a></div>
   </header>
-  <p class="mna-take" id="takeaway">Loading the book…</p>
+  <p class="mna-take" id="takeaway">India's 50 largest mainboard IPOs since January 2025 raised ₹2,56,240 Cr, and 62% of it went to selling shareholders through OFS. Books, syndicates, RHP valuations and after-market returns vs the Nifty 50, every number sourced.</p>
   <section class="mna-kpis" id="kpis"></section>
 
   <nav class="mna-pages" role="tablist" aria-label="Pages">
@@ -270,7 +285,7 @@ html, body { margin: 0; background: #0B0F17; }
     <div class="mna-row2" style="margin-top:0">
       <div class="mna-pane">
         <div class="mna-ph"><h2>BRLM league table</h2>
-          <span class="mna-seg" id="lt-credit" title="How issue size is credited to each bank"><button data-v="full" aria-pressed="true">Full credit</button><button data-v="split" aria-pressed="false">Equal split</button></span></div>
+          <span class="mna-seg" id="lt-credit" title="How issue size is credited to each bank"><button data-v="split" aria-pressed="true">Equal split</button><button data-v="full" aria-pressed="false">Full credit</button></span></div>
         <div class="mna-body mna-ltw"><table class="mna-stbl mna-ltbl" id="league"><thead></thead><tbody></tbody></table></div>
         <div class="mna-body" style="padding-top:0"><div class="mna-axisnote" id="lt-note"></div></div>
       </div>
@@ -362,7 +377,7 @@ html, body { margin: 0; background: #0B0F17; }
   const pct = (a, b) => (isNum(a) && isNum(b) && +b !== 0) ? (a / b - 1) * 100 : null;
 
   const st = { page: 'terminal', tab: 'overview', sel: null, q: '', year: new Set(), day1: new Set(), now: new Set(), sector: new Set(), bank: '',
-    sort: { k: 'issue_size_cr', dir: -1 }, credit: 'full', ltSort: { k: 'value', dir: -1 }, scx: 'overall' };
+    sort: { k: 'issue_size_cr', dir: -1 }, credit: 'split', ltSort: { k: 'value', dir: -1 }, scx: 'overall' };
   let DB = null, PX = null, PL = null, ROWS = [];
 
   /* ---------- load ---------- */
@@ -486,6 +501,9 @@ html, body { margin: 0; background: #0B0F17; }
     const beat = vis.filter((r) => isNum(r.excess_now));
     const beatN = beat.filter((r) => r.excess_now > 0).length;
     const subs = vis.filter((r) => isNum(r.sub_overall));
+    const sl = subs.filter((r) => isNum(r.listing_gain));
+    const rho = sl.length > 3 ? spearman(sl.map((r) => +r.sub_overall), sl.map((r) => r.listing_gain)) : null;
+    const n25 = vis.filter((r) => String(r.listing_date).startsWith('2025')).length, n26 = vis.filter((r) => String(r.listing_date).startsWith('2026')).length;
     const k = [
       ['Capital raised · top ' + vis.length, F.crU(tot), 'Fresh ' + F.crU(fresh) + ' · OFS ' + F.crU(ofs)],
       ['OFS share of money raised', F.pct1(tot ? ofs / tot * 100 : null), 'Money to selling shareholders, not the company'],
@@ -493,6 +511,8 @@ html, body { margin: 0; background: #0B0F17; }
       ['Trading above issue price', nowv.length ? above + ' of ' + nowv.length : '—', 'Median since issue ' + F.spct(median(nowv.map((r) => r.ret_now)))],
       ['Median vs Nifty, same period', F.spp(median(beat.map((r) => r.excess_now))), beatN + ' of ' + beat.length + ' beat the index'],
       ['Median subscription', F.x(median(subs.map((r) => r.sub_overall))), 'QIB median ' + F.x(median(subs.map((r) => r.sub_qib)))],
+      ['Demand vs day-one gain', isNum(rho) ? rho.toFixed(2) : '—', 'Spearman rank correlation, overall subscription vs day-1 close, ' + sl.length + ' IPOs'],
+      ['Deals by listing year', n25 + ' / ' + n26, '2025 / 2026 · ' + F.crU(d3.sum(vis.filter((r) => String(r.listing_date).startsWith('2025')), (r) => +r.issue_size_cr || 0)) + ' / ' + F.crU(d3.sum(vis.filter((r) => String(r.listing_date).startsWith('2026')), (r) => +r.issue_size_cr || 0))],
     ];
     $('#kpis').innerHTML = k.map(([l, v, s]) => `<div class="mna-kpi"><span class="lbl">${esc(l)}</span><span class="v">${v}</span><span class="s">${esc(s)}</span></div>`).join('');
 
