@@ -1,0 +1,43 @@
+name: Daily price refresh
+
+# Runs after Indian market close on weekdays (NSE closes 15:30 IST).
+# 12:30 UTC = 18:00 IST. "workflow_dispatch" adds a manual "Run workflow" button.
+on:
+  schedule:
+    - cron: "30 12 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: price-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # If any price fetch or check fails, this step exits with an error,
+      # nothing is committed, the run shows red, and GitHub emails the repo owner.
+      - name: Refresh prices, Nifty and as-of date
+        run: python scripts/refresh_prices.py
+
+      - name: Commit and push if anything changed
+        run: |
+          git config user.name  "ipo-desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/prices.json data/ipo-desk.csv
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Daily price refresh $(date -u +%Y-%m-%d)"
+            git push
+          fi

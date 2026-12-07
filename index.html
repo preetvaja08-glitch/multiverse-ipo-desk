@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiverse IPO Desk</title>
+<meta name="description" content="A free terminal for tracking India's largest mainboard IPOs since January 2025, by The Market Multiverse.">
+<meta property="og:title" content="Multiverse IPO Desk">
+<meta property="og:description" content="India's 50 largest mainboard IPOs since Jan 2025: books, syndicates, RHP valuations and after-market returns vs the Nifty.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230B0F17'/%3E%3Crect x='3' y='9' width='2' height='4' fill='%23F5A524'/%3E%3Crect x='7' y='6' width='2' height='7' fill='%23F5A524'/%3E%3Crect x='11' y='3' width='2' height='10' fill='%23F5A524'/%3E%3C/svg%3E">
+<style>
+:root { --font-sans: "Inter","Segoe UI",system-ui,-apple-system,sans-serif; --font-serif: Georgia,"Times New Roman",serif; }
+html, body { margin: 0; background: #0B0F17; }
+.mna {
+  --bg: #0B0F17; --p1: #0F1623; --p2: #1E293B; --ln: #1F2A3B; --ln2: #2C3A50;
+  --tx: #E2E8F0; --mu: #94A3B8; --dm: #64748B; --amb: #F5A524; --cy: #38BDF8;
+  --gr: #34D399; --rd: #F87171; --vi: #A78BFA;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  background: var(--bg); color: var(--tx); font-family: var(--font-sans);
+  font-size: 13px; line-height: 1.4; padding: 12px; container-type: inline-size; min-height: 100vh; box-sizing: border-box;
+}
+.mna * { box-sizing: border-box; }
+.mna a { color: var(--cy); text-decoration: none; }
+.mna a:hover { text-decoration: underline; }
+.mna .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.mna .r { text-align: right; }
+.mna .pos { color: var(--gr); }
+.mna .neg { color: var(--rd); }
+.mna .na { color: var(--dm); }
+.mna .lbl { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--dm); }
+.mna [hidden] { display: none !important; }
+.mna svg text { font-family: var(--mono); }
+.mna .flagt { font: 9px var(--mono); color: var(--amb); border: 1px solid #6B4A12; padding: 0 4px; border-radius: 2px; margin-left: 4px; vertical-align: 1px; letter-spacing: .04em; }
+.mna .srct { font: 9px var(--mono); color: var(--cy); border: 1px solid #1E4A66; padding: 0 4px; border-radius: 2px; margin-left: 4px; vertical-align: 1px; letter-spacing: .04em; }
+
+/* header */
+.mna-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; border-bottom: 1px solid var(--ln2); padding-bottom: 8px; }
+.mna-brand { font-family: var(--mono); font-size: 14px; font-weight: 600; letter-spacing: .06em; color: var(--amb); }
+.mna-brand span { color: var(--mu); font-weight: 400; letter-spacing: .02em; margin-left: 8px; font-family: var(--font-sans); font-size: 12px; }
+.mna-asof { font-family: var(--mono); font-size: 11px; color: var(--dm); display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.mna-asof b { color: var(--mu); font-weight: 500; }
+.mna-dl { font: 11px var(--mono); color: var(--bg) !important; background: var(--amb); padding: 2px 8px; border-radius: 2px; text-decoration: none !important; font-weight: 600; letter-spacing: .04em; }
+.mna-dl:hover { filter: brightness(1.1); }
+.mna-take { margin: 8px 0 10px; font-size: 13px; color: var(--mu); max-width: 125ch; }
+.mna-take b { color: var(--tx); font-weight: 600; font-family: var(--mono); }
+
+/* kpis */
+.mna-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 1px; background: var(--ln); border: 1px solid var(--ln); }
+.mna-kpi { background: var(--p1); padding: 10px 12px; min-height: 92px; display: flex; flex-direction: column; gap: 4px; }
+.mna-kpi .v { font-family: var(--font-serif); font-weight: 400; font-size: 25px; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--tx); }
+.mna-kpi .s { font-family: var(--mono); font-size: 11px; color: var(--mu); }
+.mna-kpi .flag { align-self: flex-start; font-family: var(--mono); font-size: 10px; padding: 1px 6px; border: 1px solid var(--amb); color: var(--amb); border-radius: 2px; }
+
+/* page tabs */
+.mna-pages { display: flex; gap: 0; margin-top: 10px; border-bottom: 1px solid var(--ln2); overflow-x: auto; }
+.mna-page-tab { all: unset; cursor: pointer; padding: 9px 18px; font: 600 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dm); border: 1px solid transparent; border-bottom: 0; margin-bottom: -1px; white-space: nowrap; }
+.mna-page-tab:hover { color: var(--tx); }
+.mna-page-tab:focus-visible { outline: 1px solid var(--amb); }
+.mna-page-tab[aria-selected=true] { color: var(--amb); background: var(--p1); border-color: var(--ln2); }
+.mna-page-tab .k { color: var(--dm); margin-right: 6px; font-weight: 400; }
+
+/* command bar */
+.mna-cmd { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 10px 0; padding: 8px 10px; background: var(--p1); border: 1px solid var(--ln); }
+.mna-search { display: flex; align-items: center; gap: 6px; background: var(--bg); border: 1px solid var(--ln2); padding: 4px 8px; min-width: min(100%, 230px); flex: 0 1 260px; }
+.mna-search input { background: transparent; border: 0; outline: 0; color: var(--tx); font: 12px var(--mono); width: 100%; }
+.mna-group { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.mna-chip { font: 11px var(--mono); color: var(--mu); background: transparent; border: 1px solid var(--ln2); padding: 2px 7px; border-radius: 2px; cursor: pointer; }
+.mna-chip:hover { color: var(--tx); border-color: var(--dm); }
+.mna-chip[aria-pressed=true] { color: var(--bg); background: var(--amb); border-color: var(--amb); }
+.mna-sel { font: 11px var(--mono); color: var(--tx); background: var(--bg); border: 1px solid var(--ln2); padding: 2px 4px; border-radius: 2px; max-width: 220px; }
+.mna-clear { font: 11px var(--mono); background: none; border: 0; color: var(--cy); cursor: pointer; padding: 2px 4px; }
+.mna-count { font: 11px var(--mono); color: var(--dm); margin-left: auto; }
+
+/* panes */
+.mna-pane { background: var(--p1); border: 1px solid var(--ln); min-width: 0; }
+.mna-ph { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-bottom: 1px solid var(--ln); flex-wrap: wrap; }
+.mna-ph h2 { margin: 0; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tx); }
+.mna-ph h2::before { content: "■ "; color: var(--amb); }
+.mna-ph .note { font-size: 11px; color: var(--dm); }
+.mna-body { padding: 10px 12px; }
+.mna-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@container (min-width: 1060px) { .mna-split { grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); } }
+.mna-row2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 10px; }
+@container (min-width: 980px) { .mna-row2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.mna-full { margin-top: 10px; }
+
+/* master table */
+.mna-tw { max-height: 720px; overflow: auto; }
+.mna-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+.mna-tbl th { position: sticky; top: 0; background: var(--p1); z-index: 1; text-align: left; padding: 0; border-bottom: 1px solid var(--ln2); white-space: nowrap; }
+.mna-tbl th button { all: unset; display: block; width: 100%; box-sizing: border-box; padding: 6px 7px; font: 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--dm); cursor: pointer; }
+.mna-tbl th button:hover { color: var(--tx); }
+.mna-tbl th[aria-sort] button { color: var(--amb); }
+.mna-tbl th.r button { text-align: right; }
+.mna-tbl td { padding: 6px 7px; border-bottom: 1px solid var(--ln); vertical-align: top; }
+.mna-tbl td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.mna-tbl tbody tr { cursor: pointer; }
+.mna-tbl tbody tr td:first-child { border-left: 3px solid var(--sc, var(--dm)); font-weight: 600; }
+.mna-tbl tbody tr td:first-child .sub { display: block; font-weight: 400; font-size: 10.5px; color: var(--dm); font-family: var(--mono); margin-top: 1px; }
+.mna-tbl tbody tr:hover { background: #142033; }
+.mna-tbl tbody tr.sel { background: #1A2740; }
+.mna-tbl tbody tr.sel td:first-child { color: var(--amb); }
+.mna-tbl td.dt { font-family: var(--mono); font-size: 11px; color: var(--mu); white-space: nowrap; }
+@container (max-width: 1400px) { .mna-tbl .c-sec { display: none; } }
+@container (max-width: 640px) { .mna-tbl .c-dt, .mna-tbl .c-sub { display: none; } }
+
+/* detail */
+.mna-dh { padding: 10px 12px; border-bottom: 1px solid var(--ln); display: grid; gap: 6px; }
+.mna-names { font-size: 18px; font-weight: 600; line-height: 1.25; }
+.mna-names .sym { color: var(--mu); font: 500 12px var(--mono); margin-left: 8px; }
+.mna-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font: 11px var(--mono); }
+.mna-tag { padding: 1px 6px; border: 1px solid var(--ln2); color: var(--mu); border-radius: 2px; }
+.mna-status { padding: 1px 7px; border-radius: 2px; color: var(--bg); background: var(--gr); font-weight: 600; }
+.mna-status.down { background: var(--rd); }
+.mna-dates { display: flex; flex-wrap: wrap; gap: 4px 18px; font: 11px var(--mono); color: var(--mu); }
+.mna-dates b { color: var(--tx); font-weight: 500; }
+.mna-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr)); gap: 1px; background: var(--ln); border-bottom: 1px solid var(--ln); }
+.mna-metric { background: var(--p1); padding: 7px 10px; }
+.mna-metric .v { font: 500 15px var(--mono); font-variant-numeric: tabular-nums; margin-top: 2px; }
+.mna-metric .u { font: 10.5px var(--mono); color: var(--dm); }
+.mna-tabs { display: flex; border-bottom: 1px solid var(--ln); overflow-x: auto; }
+.mna-tab { all: unset; cursor: pointer; padding: 8px 14px; font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--dm); border-bottom: 2px solid transparent; white-space: nowrap; }
+.mna-tab:hover { color: var(--tx); }
+.mna-tab[aria-selected=true] { color: var(--amb); border-bottom-color: var(--amb); }
+.mna-panel { padding: 12px; }
+.mna-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+.mna-block { border: 1px solid var(--ln); background: var(--bg); padding: 9px 11px; min-width: 0; }
+.mna-block .lbl { display: block; margin-bottom: 6px; }
+.mna-block p { margin: 0; font-size: 12.5px; color: var(--tx); }
+.mna-block p.muted { color: var(--mu); }
+.mna-block.wide { grid-column: 1 / -1; }
+.mna-block.callout { border-color: #1E4A66; background: rgba(56,189,248,.05); }
+.mna-block.callout .lbl { color: var(--cy); }
+.mna-src { margin-top: 10px; font: 10.5px var(--mono); color: var(--dm); word-break: break-word; }
+.mna-kv { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; font-size: 12px; margin: 0; }
+.mna-kv dt { color: var(--mu); }
+.mna-kv dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.mna-empty { color: var(--mu); font-size: 12.5px; padding: 20px 12px; }
+
+/* bars in rows */
+.mna-blist { display: grid; gap: 6px; }
+.mna-brow { display: grid; grid-template-columns: 70px 1fr 62px; gap: 8px; align-items: center; font-size: 11.5px; }
+.mna-brow .nm { color: var(--mu); font-family: var(--mono); font-size: 11px; }
+.mna-brow .bar { height: 10px; background: var(--p2); border-radius: 2px; position: relative; overflow: hidden; }
+.mna-brow .bar span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; }
+.mna-brow .v { font: 11px var(--mono); color: var(--tx); white-space: nowrap; text-align: right; }
+
+/* chips of banks */
+.mna-banks { display: flex; flex-wrap: wrap; gap: 6px; }
+.mna-bank { font: 11.5px var(--mono); color: var(--tx); background: var(--p2); border: 1px solid transparent; padding: 3px 8px; border-radius: 2px; cursor: pointer; }
+.mna-bank:hover { border-color: var(--amb); }
+
+/* generic small tables */
+.mna-stbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+.mna-stbl th { text-align: left; font: 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--dm); padding: 5px 6px; border-bottom: 1px solid var(--ln2); font-weight: 400; white-space: nowrap; }
+.mna-stbl th.r, .mna-stbl td.r { text-align: right; }
+.mna-stbl td { padding: 6px; border-bottom: 1px solid var(--ln); font-family: var(--mono); font-variant-numeric: tabular-nums; vertical-align: top; }
+.mna-stbl td.t { font-family: var(--font-sans); }
+.mna-stbl td:first-child { font-family: var(--font-sans); }
+.mna-stbl .sub { display: block; font-size: 10.5px; color: var(--dm); font-family: var(--font-sans); margin-top: 2px; }
+.mna-stbl tr.hl td { background: rgba(245,165,36,.07); }
+.mna-stbl tr.hl td:first-child { color: var(--amb); font-weight: 600; }
+.mna-stbl .pbar { display: inline-block; width: 60px; height: 6px; background: var(--p2); vertical-align: 1px; margin-right: 6px; position: relative; }
+.mna-stbl .pbar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--amb); opacity: .8; }
+
+/* league table */
+.mna-ltw { max-height: 470px; overflow: auto; }
+.mna-ltw thead th { position: sticky; top: 0; background: var(--p1); z-index: 1; }
+.mna-ltbl th button { all: unset; cursor: pointer; font: 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--dm); }
+.mna-ltbl th[aria-sort] button { color: var(--amb); }
+.mna-ltbl tbody tr { cursor: pointer; }
+.mna-ltbl tbody tr:hover { background: #142033; }
+.mna-ltbl tbody tr.on td:first-child { color: var(--amb); }
+.mna-ltbl .rk { color: var(--dm); width: 22px; }
+.mna-ltbl .ib { display: inline-block; height: 8px; background: var(--amb); opacity: .7; border-radius: 2px; vertical-align: 0; margin-right: 6px; }
+.mna-seg { display: inline-flex; border: 1px solid var(--ln2); border-radius: 2px; overflow: hidden; }
+.mna-seg button { all: unset; cursor: pointer; font: 10.5px var(--mono); padding: 2px 8px; color: var(--mu); }
+.mna-seg button[aria-pressed=true] { background: var(--amb); color: var(--bg); }
+
+/* charts */
+.mna-chart { position: relative; min-height: 200px; }
+.mna-tip { position: absolute; pointer-events: none; background: #0B0F17; border: 1px solid var(--ln2); box-shadow: 0 6px 18px rgba(0,0,0,.45); padding: 5px 8px; font-size: 11px; color: var(--tx); max-width: 280px; z-index: 5; display: none; }
+.mna-tip .h { color: var(--mu); margin-bottom: 2px; }
+.mna-tip .n { font-family: var(--mono); font-weight: 600; }
+.mna-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 11px var(--mono); color: var(--mu); margin-top: 6px; }
+.mna-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.mna-legend.sq i { border-radius: 1px; }
+.mna-legend i.ln { height: 2px; width: 14px; border-radius: 0; vertical-align: 3px; }
+.mna-axisnote { font: 10.5px var(--mono); color: var(--dm); margin-top: 4px; }
+
+/* pipeline */
+.mna-catrow { display: flex; gap: 8px; overflow-x: auto; padding: 8px 10px 10px; scrollbar-width: thin; }
+.mna-catcard { flex: 0 0 auto; width: 232px; border: 1px solid var(--ln); background: var(--bg); padding: 8px 10px; display: grid; gap: 4px; align-content: start; }
+.mna-catcard.soon { border-color: var(--amb); background: rgba(245,165,36,.06); }
+.mna-catcard .d { font: 600 12px var(--mono); color: var(--tx); }
+.mna-catcard.soon .d { color: var(--amb); }
+.mna-catcard .w { font-size: 13px; font-weight: 600; }
+.mna-catcard .e { font: 11px var(--mono); color: var(--mu); line-height: 1.45; }
+.mna-catcard .t { justify-self: start; font: 9.5px var(--mono); color: var(--cy); border: 1px solid #1E4A66; padding: 0 4px; border-radius: 2px; }
+
+/* method */
+.mna-method { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; }
+@container (min-width: 980px) { .mna-method { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.mna-method h3 { margin: 0 0 6px; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--amb); }
+.mna-method p, .mna-method li { font-size: 12.5px; color: var(--tx); margin: 0 0 6px; }
+.mna-method ul { margin: 0; padding-left: 18px; }
+.mna-method .muted { color: var(--mu); }
+
+.mna-foot { margin-top: 12px; font-size: 11px; color: var(--dm); line-height: 1.55; border-top: 1px solid var(--ln); padding-top: 8px; }
+.mna-foot b { color: var(--mu); font-weight: 600; }
+.mna-loading { padding: 60px 12px; text-align: center; color: var(--dm); font: 12px var(--mono); }
+.mna-err { padding: 40px 12px; text-align: center; color: var(--rd); font: 12px var(--mono); }
+</style>
+</head>
+<body>
+<div class="mna" id="mna">
+  <header class="mna-top">
+    <div class="mna-brand">MULTIVERSE IPO DESK<span>by The Market Multiverse · NSE/BSE mainboard IPOs since Jan 2025 · the 50 largest by issue size</span></div>
+    <div class="mna-asof"><span>DATA AS OF <b id="asof-data">—</b></span><span>PRICES <b id="asof-px">—</b></span><a class="mna-dl" id="csv-dl" href="data/ipo-desk.csv" download="multiverse-ipo-desk.csv">⇩ CSV</a></div>
+  </header>
+  <p class="mna-take" id="takeaway">Loading the book…</p>
+  <section class="mna-kpis" id="kpis"></section>
+
+  <nav class="mna-pages" role="tablist" aria-label="Pages">
+    <button class="mna-page-tab" role="tab" data-page="terminal" aria-selected="true"><span class="k">F1</span>IPO Terminal</button>
+    <button class="mna-page-tab" role="tab" data-page="analytics" aria-selected="false"><span class="k">F2</span>ECM Analytics</button>
+    <button class="mna-page-tab" role="tab" data-page="pipeline" aria-selected="false"><span class="k">F3</span>Pipeline</button>
+    <button class="mna-page-tab" role="tab" data-page="method" aria-selected="false"><span class="k">F4</span>Method &amp; Sources</button>
+  </nav>
+
+  <section class="mna-cmd" id="cmd">
+    <label class="mna-search"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#64748B" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input id="q" type="search" placeholder="Search company / bank" autocomplete="off"></label>
+    <div class="mna-group" id="f-year"><span class="lbl">Listed</span></div>
+    <div class="mna-group" id="f-day1"><span class="lbl">Day 1</span></div>
+    <div class="mna-group" id="f-now"><span class="lbl">Now</span></div>
+    <div class="mna-group"><span class="lbl">BRLM</span><select class="mna-sel" id="f-bank"><option value="">All banks</option></select></div>
+    <div class="mna-group" id="f-sector" style="flex-basis:100%"><span class="lbl">Sector</span></div>
+    <button class="mna-clear" id="clear">Clear</button>
+    <span class="mna-count" id="count"></span>
+  </section>
+
+  <!-- F1 TERMINAL -->
+  <section data-pg="terminal">
+    <div class="mna-split">
+      <div class="mna-pane">
+        <div class="mna-ph"><h2>IPO book · top 50 by issue size</h2><span class="note">Sortable · click a row</span></div>
+        <div class="mna-tw">
+          <table class="mna-tbl" id="master">
+            <thead><tr>
+              <th data-k="company"><button>Company</button></th>
+              <th class="c-sec" data-k="sector"><button>Sector</button></th>
+              <th class="c-dt" data-k="listing_date"><button>Listed</button></th>
+              <th class="r" data-k="issue_size_cr"><button>₹ Cr</button></th>
+              <th class="r" data-k="ofs_share"><button>OFS</button></th>
+              <th class="r c-sub" data-k="sub_overall"><button>Sub ×</button></th>
+              <th class="r" data-k="listing_gain"><button>Day 1</button></th>
+              <th class="r" data-k="ret_now"><button>Now</button></th>
+              <th class="r" data-k="excess_now"><button>vs Nifty</button></th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="mna-pane" id="detail"><div class="mna-empty">Select an IPO.</div></div>
+    </div>
+  </section>
+
+  <!-- F2 ANALYTICS -->
+  <section data-pg="analytics" hidden>
+    <div class="mna-row2" style="margin-top:0">
+      <div class="mna-pane">
+        <div class="mna-ph"><h2>BRLM league table</h2>
+          <span class="mna-seg" id="lt-credit" title="How issue size is credited to each bank"><button data-v="full" aria-pressed="true">Full credit</button><button data-v="split" aria-pressed="false">Equal split</button></span></div>
+        <div class="mna-body mna-ltw"><table class="mna-stbl mna-ltbl" id="league"><thead></thead><tbody></tbody></table></div>
+        <div class="mna-body" style="padding-top:0"><div class="mna-axisnote" id="lt-note"></div></div>
+      </div>
+      <div class="mna-pane">
+        <div class="mna-ph"><h2>Demand vs day-one pop</h2>
+          <span class="mna-seg" id="sc-x"><button data-v="overall" aria-pressed="true">Overall</button><button data-v="qib" aria-pressed="false">QIB</button><button data-v="nii" aria-pressed="false">NII</button><button data-v="retail" aria-pressed="false">Retail</button></span></div>
+        <div class="mna-body"><div class="mna-chart" id="scatter"></div><div class="mna-axisnote" id="sc-note"></div></div>
+      </div>
+    </div>
+
+    <div class="mna-pane mna-full">
+      <div class="mna-ph"><h2>After the bell · returns vs Nifty 50</h2><span class="note">Each IPO measured from its issue price; Nifty measured over the same days</span></div>
+      <div class="mna-body">
+        <div class="mna-row2" style="margin-top:0">
+          <div><span class="lbl" style="display:block;margin-bottom:6px">Median return at each checkpoint</span><div class="mna-chart" id="cohort"></div>
+            <div class="mna-legend"><span><i style="background:#F5A524"></i>IPO median</span><span><i style="background:rgba(245,165,36,.25)"></i>Middle half (25th–75th pct)</span><span><i style="background:#38BDF8"></i>Nifty median, same days</span></div></div>
+          <div><span class="lbl" style="display:block;margin-bottom:6px">Return since issue minus Nifty over the same period</span><div class="mna-chart" id="excess"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mna-row2">
+      <div class="mna-pane">
+        <div class="mna-ph"><h2>Sector book</h2><span class="note">Issue size and average returns · click to filter</span></div>
+        <div class="mna-body" style="overflow-x:auto"><table class="mna-stbl" id="sectors"><thead><tr><th>Sector</th><th class="r">IPOs</th><th>₹ Cr raised</th><th class="r">OFS</th><th class="r">Avg day 1</th><th class="r">Avg now</th><th class="r">Avg vs Nifty</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="mna-pane">
+        <div class="mna-ph"><h2>Fresh issue vs OFS · by quarter</h2><span class="note">₹ Cr by listing quarter · label = OFS share</span></div>
+        <div class="mna-body"><div class="mna-chart" id="mix"></div>
+          <div class="mna-legend sq"><span><i style="background:#34D399"></i>Fresh issue (money to the company)</span><span><i style="background:#F5A524"></i>Offer for sale (money to selling shareholders)</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- F3 PIPELINE -->
+  <section data-pg="pipeline" hidden>
+    <div class="mna-pane">
+      <div class="mna-ph"><h2>On the calendar</h2><span class="note" id="pl-note">Open, closing or listing soon · amber = within 7 days</span></div>
+      <div class="mna-catrow" id="upcoming"></div>
+    </div>
+    <div class="mna-pane mna-full">
+      <div class="mna-ph"><h2>Recent SEBI filings &amp; approvals</h2><span class="note">RHPs filed and SEBI observations issued · as reported by SEBI</span></div>
+      <div class="mna-body" style="overflow-x:auto"><table class="mna-stbl" id="approvals"><thead><tr><th>Company</th><th>Stage</th><th>Date</th><th class="r">Indicative size</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- F4 METHOD -->
+  <section data-pg="method" hidden>
+    <div class="mna-pane"><div class="mna-body mna-method" id="method"></div></div>
+  </section>
+
+  <footer class="mna-foot" id="foot"></footer>
+</div>
+
+<script src="assets/d3.v7.9.0.min.js"></script>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const SECTOR_COLORS = {
+    'BFSI': '#38BDF8', 'Consumer internet': '#FDA4AF', 'Fintech': '#22D3EE', 'Consumer': '#F472B6', 'Consumer durables': '#E879F9',
+    'Autos & auto parts': '#F5A524', 'Healthcare': '#2DD4BF', 'Pharma': '#34D399', 'IT & tech': '#A78BFA', 'Power & renewables': '#FACC15',
+    'Industrials': '#94A3B8', 'Capital goods': '#CBD5E1', 'Infrastructure': '#C084FC', 'Real estate': '#D8B4FE', 'Metals & mining': '#FB923C',
+    'Chemicals': '#84CC16', 'Logistics': '#60A5FA', 'Hospitality': '#FCA5A5', 'Media & telecom': '#F0ABFC', 'Energy': '#FDE047', 'Building materials': '#D6D3D1',
+    'Education': '#93C5FD', 'Market infrastructure': '#7DD3FC', 'Agri & food': '#A3E635',
+  };
+  const sc = (s) => SECTOR_COLORS[s] || '#94A3B8';
+  const inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
+  const inr2 = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
+  const isNum = (v) => v !== null && v !== undefined && v !== '' && !isNaN(+v);
+  const day = d3.utcFormat('%d-%b-%y'), mon = d3.utcFormat('%b-%y');
+  const F = {
+    cr: (v) => isNum(v) ? inr.format(+v) : '—',
+    crU: (v) => isNum(v) ? '₹' + inr.format(+v) + ' Cr' : '—',
+    px: (v) => isNum(v) ? '₹' + inr2.format(+v) : '—',
+    x: (v) => isNum(v) ? (+v).toFixed((+v) >= 100 ? 0 : 1) + 'x' : '—',
+    pct0: (v) => isNum(v) ? Math.round(+v) + '%' : '—',
+    pct1: (v) => isNum(v) ? (+v).toFixed(1) + '%' : '—',
+    spct: (v) => isNum(v) ? ((+v) > 0 ? '+' : '') + (+v).toFixed(1) + '%' : '—',
+    spp: (v) => isNum(v) ? ((+v) > 0 ? '+' : '') + (+v).toFixed(1) + 'pp' : '—',
+    date: (s) => s ? day(new Date(s)) : '—',
+    pe: (v) => isNum(v) ? (+v).toFixed(2).replace(/\.?0+$/, '') + 'x' : '—',
+  };
+  const cls = (v) => !isNum(v) ? 'na' : (+v > 0 ? 'pos' : (+v < 0 ? 'neg' : ''));
+  const median = (a) => { const b = a.filter(isNum).map(Number).sort((x, y) => x - y); if (!b.length) return null; const m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+  const mean = (a) => { const b = a.filter(isNum).map(Number); return b.length ? d3.sum(b) / b.length : null; };
+  const pct = (a, b) => (isNum(a) && isNum(b) && +b !== 0) ? (a / b - 1) * 100 : null;
+
+  const st = { page: 'terminal', tab: 'overview', sel: null, q: '', year: new Set(), day1: new Set(), now: new Set(), sector: new Set(), bank: '',
+    sort: { k: 'issue_size_cr', dir: -1 }, credit: 'full', ltSort: { k: 'value', dir: -1 }, scx: 'overall' };
+  let DB = null, PX = null, PL = null, ROWS = [];
+
+  /* ---------- load ---------- */
+  const bust = '?v=' + Date.now();
+  Promise.all([
+    fetch('data/ipos.json' + bust).then((r) => { if (!r.ok) throw new Error('ipos.json ' + r.status); return r.json(); }),
+    fetch('data/prices.json' + bust).then((r) => r.ok ? r.json() : null).catch(() => null),
+    fetch('data/pipeline.json' + bust).then((r) => r.ok ? r.json() : null).catch(() => null),
+  ]).then(([db, px, pl]) => { DB = db; PX = px; PL = pl; init(); })
+    .catch((e) => { $('#takeaway').textContent = ''; $('#kpis').innerHTML = '<div class="mna-err">Could not load data/ipos.json (' + esc(e.message) + '). If you opened the file directly, serve the folder over http instead.</div>'; });
+
+  /* ---------- derive one row per IPO ---------- */
+  function derive(i) {
+    const p = (PX && PX.series && PX.series[i.id]) || {};
+    const ip = i.issue_price, nb = p.nifty_base && p.nifty_base.close;
+    const c = (k) => p[k] && p[k].close;
+    const sub = i.subscription || {};
+    const r = {
+      ...i, px: p,
+      year: i.listing_date ? i.listing_date.slice(0, 4) : '—',
+      quarter: i.listing_date ? i.listing_date.slice(0, 4) + '-Q' + Math.ceil(+i.listing_date.slice(5, 7) / 3) : null,
+      ofs_share: isNum(i.issue_size_cr) && +i.issue_size_cr > 0 && isNum(i.ofs_cr) ? i.ofs_cr / i.issue_size_cr * 100 : null,
+      sub_overall: sub.overall, sub_qib: sub.qib, sub_nii: sub.nii, sub_retail: sub.retail,
+      open_gain: pct(i.listing_open_nse, ip),
+      listing_gain: pct(i.listing_close_nse, ip),
+      ret_1m: pct(c('m1'), ip), nifty_1m: pct(c('nifty_m1'), nb),
+      ret_3m: pct(c('m3'), ip), nifty_3m: pct(c('nifty_m3'), nb),
+      ret_now: pct(c('last'), ip), nifty_now: pct(c('nifty_last'), nb),
+      cur: c('last'), cur_date: p.last && p.last.date,
+    };
+    r.excess_now = isNum(r.ret_now) && isNum(r.nifty_now) ? r.ret_now - r.nifty_now : null;
+    r.excess_1m = isNum(r.ret_1m) && isNum(r.nifty_1m) ? r.ret_1m - r.nifty_1m : null;
+    r.excess_3m = isNum(r.ret_3m) && isNum(r.nifty_3m) ? r.ret_3m - r.nifty_3m : null;
+    return r;
+  }
+
+  function init() {
+    ROWS = DB.ipos.map(derive);
+    $('#asof-data').textContent = F.date(DB.as_of).toUpperCase();
+    $('#asof-px').textContent = PX && PX.prices_as_of ? F.date(PX.prices_as_of).toUpperCase() : 'n/a';
+    buildFilters();
+    wire();
+    const fromHash = decodeURIComponent((location.hash || '').replace('#', ''));
+    st.sel = ROWS.find((r) => r.id === fromHash) ? fromHash : d3.greatest(ROWS, (r) => +r.issue_size_cr || 0).id;
+    renderMethod();
+    draw();
+    window.addEventListener('resize', debounce(draw, 120));
+  }
+  const debounce = (fn, ms) => { let t; return () => { clearTimeout(t); t = setTimeout(fn, ms); }; };
+
+  /* ---------- filters ---------- */
+  function chips(box, key, values, labelFn = (v) => v) {
+    const el = $(box);
+    values.forEach((v) => {
+      const b = document.createElement('button'); b.className = 'mna-chip'; b.textContent = labelFn(v); b.setAttribute('aria-pressed', 'false');
+      b.onclick = () => { st[key].has(v) ? st[key].delete(v) : st[key].add(v); b.setAttribute('aria-pressed', String(st[key].has(v))); draw(); };
+      b.dataset.v = v; el.appendChild(b);
+    });
+  }
+  function buildFilters() {
+    chips('#f-year', 'year', Array.from(new Set(ROWS.map((r) => r.year))).sort());
+    chips('#f-day1', 'day1', ['up', 'down'], (v) => v === 'up' ? 'Popped' : 'Fell');
+    chips('#f-now', 'now', ['above', 'below'], (v) => v === 'above' ? 'Above issue' : 'Below issue');
+    const secs = d3.rollups(ROWS, (v) => d3.sum(v, (r) => +r.issue_size_cr || 0), (r) => r.sector).sort((a, b) => b[1] - a[1]).map((d) => d[0]);
+    chips('#f-sector', 'sector', secs);
+    const banks = d3.rollups(ROWS.flatMap((r) => r.brlms || []), (v) => v.length, (b) => b).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const sel = $('#f-bank');
+    banks.forEach(([b, n]) => { const o = document.createElement('option'); o.value = b; o.textContent = b + ' (' + n + ')'; sel.appendChild(o); });
+  }
+  function syncChips() {
+    [['#f-year', 'year'], ['#f-day1', 'day1'], ['#f-now', 'now'], ['#f-sector', 'sector']].forEach(([box, k]) => $$('.mna-chip', $(box)).forEach((b) => b.setAttribute('aria-pressed', String(st[k].has(b.dataset.v)))));
+    $('#f-bank').value = st.bank;
+  }
+  function visibleRows() {
+    const q = st.q.trim().toLowerCase();
+    return ROWS.filter((r) => {
+      if (q && !((r.company + ' ' + (r.short || '') + ' ' + (r.nse_symbol || '') + ' ' + (r.brlms || []).join(' ')).toLowerCase().includes(q))) return false;
+      if (st.year.size && !st.year.has(r.year)) return false;
+      if (st.sector.size && !st.sector.has(r.sector)) return false;
+      if (st.bank && !(r.brlms || []).includes(st.bank)) return false;
+      if (st.day1.size) { const k = !isNum(r.listing_gain) ? null : r.listing_gain >= 0 ? 'up' : 'down'; if (!st.day1.has(k)) return false; }
+      if (st.now.size) { const k = !isNum(r.ret_now) ? null : r.ret_now >= 0 ? 'above' : 'below'; if (!st.now.has(k)) return false; }
+      return true;
+    });
+  }
+
+  function wire() {
+    $$('.mna-page-tab').forEach((b) => b.onclick = () => { st.page = b.dataset.page; draw(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.target.closest('input,select,textarea')) return;
+      const m = { F1: 'terminal', F2: 'analytics', F3: 'pipeline', F4: 'method', '1': 'terminal', '2': 'analytics', '3': 'pipeline', '4': 'method' }[e.key];
+      if (m && (e.key.startsWith('F') || e.altKey)) { e.preventDefault(); st.page = m; draw(); }
+      if (st.page === 'terminal' && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        const vis = sortRows(visibleRows()); const i = vis.findIndex((r) => r.id === st.sel);
+        const n = vis[Math.max(0, Math.min(vis.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))];
+        if (n) { e.preventDefault(); select(n.id, true); }
+      }
+    });
+    $('#q').addEventListener('input', (e) => { st.q = e.target.value; draw(); });
+    $('#f-bank').onchange = (e) => { st.bank = e.target.value; draw(); };
+    $('#clear').onclick = () => { st.q = ''; $('#q').value = ''; ['year', 'day1', 'now', 'sector'].forEach((k) => st[k].clear()); st.bank = ''; syncChips(); draw(); };
+    $$('#master th').forEach((th) => th.querySelector('button').onclick = () => {
+      const k = th.dataset.k; st.sort = { k, dir: st.sort.k === k ? -st.sort.dir : (k === 'company' || k === 'sector' ? 1 : -1) }; draw();
+    });
+    $$('#lt-credit button').forEach((b) => b.onclick = () => { st.credit = b.dataset.v; $$('#lt-credit button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); draw(); });
+    $$('#sc-x button').forEach((b) => b.onclick = () => { st.scx = b.dataset.v; $$('#sc-x button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); draw(); });
+  }
+  function select(id, scroll) {
+    st.sel = id; history.replaceState(null, '', '#' + id); draw();
+    if (scroll) { const tr = $('#master tr[data-id="' + CSS.escape(id) + '"]'); if (tr) tr.scrollIntoView({ block: 'nearest' }); }
+  }
+
+  /* ---------- KPIs + takeaway ---------- */
+  function renderKpis(vis) {
+    const tot = d3.sum(vis, (r) => +r.issue_size_cr || 0);
+    const fresh = d3.sum(vis, (r) => +r.fresh_issue_cr || 0), ofs = d3.sum(vis, (r) => +r.ofs_cr || 0);
+    const lg = vis.filter((r) => isNum(r.listing_gain));
+    const up = lg.filter((r) => r.listing_gain > 0).length;
+    const nowv = vis.filter((r) => isNum(r.ret_now));
+    const above = nowv.filter((r) => r.ret_now > 0).length;
+    const beat = vis.filter((r) => isNum(r.excess_now));
+    const beatN = beat.filter((r) => r.excess_now > 0).length;
+    const subs = vis.filter((r) => isNum(r.sub_overall));
+    const k = [
+      ['Capital raised · top ' + vis.length, F.crU(tot), 'Fresh ' + F.crU(fresh) + ' · OFS ' + F.crU(ofs)],
+      ['OFS share of money raised', F.pct1(tot ? ofs / tot * 100 : null), 'Money to selling shareholders, not the company'],
+      ['Median day-one gain', F.spct(median(lg.map((r) => r.listing_gain))), up + ' of ' + lg.length + ' closed above issue on day one'],
+      ['Trading above issue price', nowv.length ? above + ' of ' + nowv.length : '—', 'Median since issue ' + F.spct(median(nowv.map((r) => r.ret_now)))],
+      ['Median vs Nifty, same period', F.spp(median(beat.map((r) => r.excess_now))), beatN + ' of ' + beat.length + ' beat the index'],
+      ['Median subscription', F.x(median(subs.map((r) => r.sub_overall))), 'QIB median ' + F.x(median(subs.map((r) => r.sub_qib)))],
+    ];
+    $('#kpis').innerHTML = k.map(([l, v, s]) => `<div class="mna-kpi"><span class="lbl">${esc(l)}</span><span class="v">${v}</span><span class="s">${esc(s)}</span></div>`).join('');
+
+    const all = ROWS;
+    const big = d3.greatest(all, (r) => +r.issue_size_cr || 0);
+    const allTot = d3.sum(all, (r) => +r.issue_size_cr || 0), allOfs = d3.sum(all, (r) => +r.ofs_cr || 0);
+    const allNow = all.filter((r) => isNum(r.ret_now)), allEx = all.filter((r) => isNum(r.excess_now));
+    $('#takeaway').innerHTML = `India's <b>${all.length}</b> largest mainboard IPOs since January 2025 raised <b>${F.crU(allTot)}</b>, led by ${esc(big.short || big.company)} at <b>${F.crU(big.issue_size_cr)}</b>. `
+      + `<b>${F.pct0(allTot ? allOfs / allTot * 100 : null)}</b> of that money went to selling shareholders through OFS rather than to the companies. `
+      + `<b>${allNow.filter((r) => r.ret_now > 0).length}</b> of ${allNow.length} listed names trade above their issue price, and <b>${allEx.filter((r) => r.excess_now > 0).length}</b> have beaten the Nifty 50 since listing.`;
+  }
+
+  /* ---------- master table ---------- */
+  function sortRows(rows) {
+    const { k, dir } = st.sort;
+    return rows.slice().sort((a, b) => {
+      const x = a[k], y = b[k];
+      const xn = isNum(x), yn = isNum(y);
+      if (typeof x === 'string' && typeof y === 'string' && !(xn && yn)) return dir * x.localeCompare(y);
+      if (!xn && !yn) return 0; if (!xn) return 1; if (!yn) return -1;
+      return dir * (x - y);
+    });
+  }
+  function renderMaster(vis) {
+    $$('#master th').forEach((th) => th.dataset.k === st.sort.k ? th.setAttribute('aria-sort', st.sort.dir > 0 ? 'ascending' : 'descending') : th.removeAttribute('aria-sort'));
+    const tb = $('#master tbody');
+    const rows = sortRows(vis);
+    tb.innerHTML = rows.map((r) => `<tr data-id="${esc(r.id)}" class="${r.id === st.sel ? 'sel' : ''}" style="--sc:${sc(r.sector)}">
+      <td>${esc(r.short || r.company)}<span class="sub">${esc(r.nse_symbol || r.bse_code || '')}${(r.flags || []).length ? ' <span class="flagt" title="' + esc(r.flags.join(' · ')) + '">FLAG</span>' : ''}</span></td>
+      <td class="c-sec" style="color:var(--mu)">${esc(r.sector)}</td>
+      <td class="dt c-dt">${F.date(r.listing_date)}</td>
+      <td class="n">${F.cr(r.issue_size_cr)}</td>
+      <td class="n" style="color:var(--mu)">${F.pct0(r.ofs_share)}</td>
+      <td class="n c-sub">${F.x(r.sub_overall)}</td>
+      <td class="n ${cls(r.listing_gain)}">${F.spct(r.listing_gain)}</td>
+      <td class="n ${cls(r.ret_now)}">${F.spct(r.ret_now)}</td>
+      <td class="n ${cls(r.excess_now)}">${F.spp(r.excess_now)}</td></tr>`).join('') || '<tr><td colspan="9" class="mna-empty">No IPOs match these filters.</td></tr>';
+    $$('tr[data-id]', tb).forEach((tr) => tr.onclick = () => select(tr.dataset.id));
+  }
+
+  /* ---------- detail ---------- */
+  function renderDetail() {
+    const r = ROWS.find((x) => x.id === st.sel);
+    const box = $('#detail');
+    if (!r) { box.innerHTML = '<div class="mna-empty">Select an IPO.</div>'; return; }
+    const up = isNum(r.ret_now) ? r.ret_now >= 0 : null;
+    const metric = (l, v, c = '', u = '') => `<div class="mna-metric"><span class="lbl">${l}</span><div class="v ${c}">${v}${u ? ' <span class="u">' + u + '</span>' : ''}</div></div>`;
+    box.innerHTML = `
+      <div class="mna-dh">
+        <div class="mna-names">${esc(r.company)}<span class="sym">${esc([r.nse_symbol && 'NSE: ' + r.nse_symbol, r.bse_code && 'BSE: ' + r.bse_code].filter(Boolean).join(' · '))}</span></div>
+        <div class="mna-tags">${up === null ? '' : `<span class="mna-status ${up ? '' : 'down'}">${up ? 'Above issue' : 'Below issue'} · ${F.spct(r.ret_now)}</span>`}
+          <span class="mna-tag" style="border-color:${sc(r.sector)};color:${sc(r.sector)}">${esc(r.sector)}</span><span class="mna-tag">${esc(r.exchange || 'NSE, BSE')}</span>
+          ${r.industry ? `<span class="mna-tag">${esc(r.industry)}</span>` : ''}${(r.flags || []).length ? '<span class="flagt">' + r.flags.length + ' FLAG' + (r.flags.length > 1 ? 'S' : '') + '</span>' : ''}</div>
+        <div class="mna-dates"><span>BID <b>${F.date(r.issue_open)} → ${F.date(r.issue_close)}</b></span><span>LISTED <b>${F.date(r.listing_date)}</b></span><span>BAND <b>${F.px(r.price_band_low)}–${F.px(r.price_band_high)}</b></span><span>LAST <b>${F.px(r.cur)}</b> ${r.cur_date ? '(' + F.date(r.cur_date) + ')' : ''}</span></div>
+      </div>
+      <div class="mna-metrics">
+        ${metric('Issue size', F.cr(r.issue_size_cr), '', '₹ Cr')}
+        ${metric('Fresh / OFS', F.cr(r.fresh_issue_cr) + ' / ' + F.cr(r.ofs_cr))}
+        ${metric('Issue price', F.px(r.issue_price))}
+        ${metric('M-cap at issue', F.cr(r.mcap_at_issue_cr), '', '₹ Cr')}
+        ${metric('Anchor book', F.cr(r.anchor_cr), '', '₹ Cr')}
+        ${metric('Subscribed', F.x(r.sub_overall))}
+        ${metric('Day-1 close', F.spct(r.listing_gain), cls(r.listing_gain))}
+        ${metric('Since issue', F.spct(r.ret_now), cls(r.ret_now))}
+        ${metric('Nifty, same days', F.spct(r.nifty_now), cls(r.nifty_now))}
+      </div>
+      <div class="mna-tabs" role="tablist">${[['overview', 'Book & performance'], ['valuation', 'RHP valuation'], ['syndicate', 'Syndicate'], ['sources', 'Sources & flags']].map(([k, l]) => `<button class="mna-tab" role="tab" data-t="${k}" aria-selected="${st.tab === k}">${l}</button>`).join('')}</div>
+      <div class="mna-panel" id="dpanel"></div>`;
+    $$('.mna-tab', box).forEach((b) => b.onclick = () => { st.tab = b.dataset.t; renderDetail(); });
+    const P = $('#dpanel');
+    if (st.tab === 'overview') {
+      const subs = [['QIB', r.sub_qib], ['NII', r.sub_nii], ['Retail', r.sub_retail], ['Overall', r.sub_overall]];
+      const smax = d3.max(subs, (d) => +d[1] || 0) || 1;
+      const s = r.subscription || {};
+      P.innerHTML = `<div class="mna-grid2">
+        <div class="mna-block"><span class="lbl">Subscription by category · times covered</span>
+          <div class="mna-blist">${subs.map(([l, v]) => `<div class="mna-brow"><span class="nm">${l}</span><span class="bar"><span style="width:${isNum(v) ? Math.max(1, v / smax * 100) : 0}%;background:${l === 'Overall' ? '#F5A524' : '#38BDF8'}"></span></span><span class="v">${F.x(v)}</span></div>`).join('')}</div>
+          <div class="mna-src">${esc(s.source_label || '')}${s.as_of ? ' · ' + esc(s.as_of) : ''}</div></div>
+        <div class="mna-block"><span class="lbl">Price path vs Nifty · indexed to issue = 100</span><div class="mna-chart" id="path" style="min-height:170px"></div>
+          <div class="mna-legend"><span><i style="background:#F5A524"></i>${esc(r.short || 'Stock')}</span><span><i style="background:#38BDF8"></i>Nifty 50</span></div></div>
+        <div class="mna-block wide"><span class="lbl">Checkpoints</span>
+          <table class="mna-stbl"><thead><tr><th></th><th class="r">Price</th><th class="r">vs issue</th><th class="r">Nifty</th><th class="r">Gap</th></tr></thead><tbody>
+          ${[['Issue', r.issue_price, null, null, r.price_band_high && r.issue_price ? 'at ' + (r.issue_price === r.price_band_high ? 'top of band' : 'within band') : ''],
+             ['Day-1 open (NSE)', r.listing_open_nse, r.open_gain, null, ''],
+             ['Day-1 close (NSE)', r.listing_close_nse, r.listing_gain, null, ''],
+             ['+1 month', r.px.m1 && r.px.m1.close, r.ret_1m, r.nifty_1m, r.px.m1 ? F.date(r.px.m1.date) : 'not yet'],
+             ['+3 months', r.px.m3 && r.px.m3.close, r.ret_3m, r.nifty_3m, r.px.m3 ? F.date(r.px.m3.date) : 'not yet'],
+             ['Latest', r.cur, r.ret_now, r.nifty_now, r.cur_date ? F.date(r.cur_date) : '']].map(([l, p, g, n, note]) =>
+             `<tr><td class="t">${l}${note ? '<span class="sub">' + esc(note) + '</span>' : ''}</td><td class="r">${F.px(p)}</td><td class="r ${cls(g)}">${l === 'Issue' ? '' : F.spct(g)}</td><td class="r ${cls(n)}">${isNum(n) ? F.spct(n) : ''}</td><td class="r ${cls(isNum(g) && isNum(n) ? g - n : null)}">${isNum(g) && isNum(n) ? F.spp(g - n) : ''}</td></tr>`).join('')}
+          </tbody></table></div></div>`;
+      drawPath(r);
+    } else if (st.tab === 'valuation') {
+      P.innerHTML = valuationHtml(r);
+    } else if (st.tab === 'syndicate') {
+      const n = (r.brlms || []).length;
+      P.innerHTML = `<div class="mna-grid2">
+        <div class="mna-block wide"><span class="lbl">Book running lead managers · ${n}</span>
+          <div class="mna-banks">${(r.brlms || []).map((b) => `<button class="mna-bank" data-b="${esc(b)}">${esc(b)}</button>`).join('') || '<span class="na">Not recorded</span>'}</div>
+          <div class="mna-src">Click a bank to filter the whole desk to its deals. League-table credit if split equally: ${n ? F.crU(r.issue_size_cr / n) : '—'} each.</div></div>
+        <div class="mna-block"><span class="lbl">Anchor book</span><dl class="mna-kv"><dt>Anchor allocation</dt><dd>${F.crU(r.anchor_cr)}</dd><dt>Share of issue</dt><dd>${F.pct1(isNum(r.anchor_cr) && isNum(r.issue_size_cr) ? r.anchor_cr / r.issue_size_cr * 100 : null)}</dd>${r.anchor_date ? `<dt>Anchor bid date</dt><dd>${F.date(r.anchor_date)}</dd>` : ''}</dl></div>
+        <div class="mna-block"><span class="lbl">Who got the money</span><dl class="mna-kv"><dt>Fresh issue (to company)</dt><dd>${F.crU(r.fresh_issue_cr)}</dd><dt>OFS (to sellers)</dt><dd>${F.crU(r.ofs_cr)}</dd><dt>OFS share</dt><dd>${F.pct1(r.ofs_share)}</dd></dl></div></div>`;
+      $$('.mna-bank', P).forEach((b) => b.onclick = () => { st.bank = b.dataset.b; syncChips(); draw(); });
+    } else {
+      const s = r.sources || {};
+      const link = (u, l) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>` : '<span class="na">—</span>';
+      P.innerHTML = `<div class="mna-grid2">
+        <div class="mna-block wide"><span class="lbl">Where each number comes from</span>
+          <table class="mna-stbl"><tbody>
+            <tr><td class="t">Issue terms, anchor, listing-day prices, BRLMs</td><td class="t">${link(s.primary, 'Chittorgarh IPO page')}</td></tr>
+            <tr><td class="t">Subscription by category (bids before rejections, ex-anchor)</td><td class="t">${link(s.subscription, 'NSE basis-of-allotment advert')}</td></tr>
+            <tr><td class="t">Valuation (Basis for Offer Price)</td><td class="t">${link((r.valuation || {}).source_url || s.prospectus, (r.valuation || {}).source || 'Offer document')}</td></tr>
+            <tr><td class="t">Cross-check</td><td class="t">${esc(s.crosscheck_note || '')} ${link(s.crosscheck, 'second source')}</td></tr>
+            <tr><td class="t">Prices after listing</td><td class="t">${esc((PX && PX.source) || 'Not yet refreshed')} · ${esc(r.px.symbol || '')}</td></tr>
+          </tbody></table></div>
+        <div class="mna-block wide"><span class="lbl">Flags</span>${(r.flags || []).length ? '<ul style="margin:0;padding-left:18px">' + r.flags.map((f) => `<li style="font-size:12.5px;margin-bottom:4px">${esc(f)}</li>`).join('') + '</ul>' : '<p class="muted">None. Key figures matched across sources.</p>'}</div></div>`;
+    }
+  }
+
+  function valuationHtml(r) {
+    const v = r.valuation || {};
+    const cite = `<div class="mna-src">Source: ${esc(v.source || 'RHP, Basis for Offer Price')}${v.page ? ', p. ' + esc(v.page) : ''}${v.source_url ? ` · <a href="${esc(v.source_url)}" target="_blank" rel="noopener">open document</a>` : ''}</div>`;
+    const explain = `<div class="mna-block callout wide"><span class="lbl">Why there is one set of numbers</span><p>All the BRLMs sign one joint RHP, so each IPO has a single official "Basis for Offer Price" section. These figures are copied from it as printed. Nothing here is our own estimate.</p></div>`;
+    if (!v.metric) return `<div class="mna-grid2"><div class="mna-block wide"><span class="lbl">Not found · left blank</span><p class="muted">No price-band advert, filled-in Basis for Offer Price or final prospectus with the issuer's P/E could be located, so nothing is shown rather than an estimate.</p></div>${explain}</div>`;
+    const peers = (v.peers || []);
+    const pmax = d3.max([...(peers.map((p) => +p.pe || 0)), +v.issuer_pe_upper || 0, +v.peer_avg_pe || 0]) || 1;
+    const bar = (val, col) => `<span class="pbar" style="width:110px"><i style="width:${isNum(val) ? val / pmax * 100 : 0}%;background:${col}"></i></span>`;
+    const metricName = v.metric === 'P/E' ? 'P/E' : esc(v.metric);
+    const nm = v.metric !== 'P/E';
+    return `<div class="mna-grid2">
+      <div class="mna-block"><span class="lbl">Issuer at the upper end of the band</span>
+        <dl class="mna-kv">
+          <dt>${nm ? 'P/E' : 'P/E at upper band'}</dt><dd>${nm ? '<span class="na">n/m (loss-making)</span>' : (isNum(v.issuer_pe_upper) ? F.pe(v.issuer_pe_upper) : '<span class="flagt">NOT FOUND</span>')}</dd>
+          ${nm && v.metric !== 'n/m' ? `<dt>${metricName} at upper band (as disclosed)</dt><dd>${isNum(v.issuer_metric_upper) ? F.pe(v.issuer_metric_upper) : '<span class="flagt">NOT FOUND</span>'}</dd>` : ''}
+          ${isNum(v.issuer_eps) ? `<dt>Diluted EPS used (${esc(v.eps_period || 'latest FY')})</dt><dd>₹${(+v.issuer_eps).toFixed(2)}</dd>` : ''}
+          <dt>Peer P/E, average (as printed)</dt><dd>${F.pe(v.peer_avg_pe)}</dd>
+          ${isNum(v.peer_high_pe) ? `<dt>Peer range</dt><dd>${F.pe(v.peer_low_pe)} – ${F.pe(v.peer_high_pe)}</dd>` : ''}
+        </dl>${v.issuer_source ? `<div class="mna-src">Issuer multiple: ${esc(v.issuer_source)}</div>` : ''}</div>
+      <div class="mna-block"><span class="lbl">Listed peers named in the RHP · P/E</span>
+        ${peers.length ? `<table class="mna-stbl"><tbody>${isNum(v.issuer_pe_upper) ? `<tr class="hl"><td>${esc(r.short || r.company)} (upper band)</td><td class="r">${bar(v.issuer_pe_upper, '#F5A524')}${F.pe(v.issuer_pe_upper)}</td></tr>` : ''}
+          ${peers.map((p) => `<tr><td>${esc(p.name)}</td><td class="r">${isNum(p.pe) ? bar(p.pe, '#38BDF8') + F.pe(p.pe) : '<span class="na">' + esc(p.note || 'n/a') + '</span>'}</td></tr>`).join('')}</tbody></table>`
+        : '<p class="muted">' + esc(v.peer_note || 'Peer P/E figures were not printed in the document located for this IPO. Left blank.') + '</p>'}</div>
+      ${v.note ? `<div class="mna-block wide"><span class="lbl">Note</span><p class="muted">${esc(v.note)}</p></div>` : ''}
+      ${explain}</div>${cite}`;
+  }
+
+  function tipBox(box) { let t = box.querySelector('.mna-tip'); if (!t) { t = document.createElement('div'); t.className = 'mna-tip'; box.appendChild(t); } return t; }
+  function showTip(box, tip, ev, h, n) {
+    const r = box.getBoundingClientRect();
+    tip.innerHTML = `<div class="h">${esc(h)}</div><div class="n">${n}</div>`; tip.style.display = 'block';
+    const x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+    tip.style.left = Math.min(x, r.width - tip.offsetWidth - 4) + 'px'; tip.style.top = y + 'px';
+  }
+  function clearSvg(box) { d3.select(box).selectAll('svg').remove(); }
+
+  function drawPath(r) {
+    const box = $('#path'); if (!box) return; clearSvg(box);
+    const nb = r.px.nifty_base && r.px.nifty_base.close;
+    const pts = [['Issue', r.issue_price, nb], ['D1', r.listing_close_nse, null], ['1M', r.px.m1 && r.px.m1.close, r.px.nifty_m1 && r.px.nifty_m1.close], ['3M', r.px.m3 && r.px.m3.close, r.px.nifty_m3 && r.px.nifty_m3.close], ['Now', r.cur, r.px.nifty_last && r.px.nifty_last.close]]
+      .map(([k, p, n]) => ({ k, s: isNum(p) && isNum(r.issue_price) ? p / r.issue_price * 100 : null, n: isNum(n) && isNum(nb) ? n / nb * 100 : null }));
+    const s = pts.filter((p) => isNum(p.s)), n = pts.filter((p) => isNum(p.n));
+    if (s.length < 2) { box.innerHTML = '<div class="mna-empty" style="padding:10px 0">Price history not refreshed yet.</div>'; return; }
+    const W = Math.max(box.clientWidth, 240), H = 170, ml = 34, mb = 20;
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const x = d3.scalePoint(pts.map((p) => p.k), [ml, W - 12]).padding(0.1);
+    const ext = d3.extent([...s.map((p) => p.s), ...n.map((p) => p.n), 100]);
+    const y = d3.scaleLinear([Math.min(ext[0], 95), Math.max(ext[1], 105)], [H - mb, 10]).nice(4);
+    const g = svg.append('g');
+    g.selectAll('line.gy').data(y.ticks(4)).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).attr('stroke', (t) => t === 100 ? '#475569' : '#1F2A3B').attr('stroke-dasharray', (t) => t === 100 ? '3 3' : null);
+    g.selectAll('text.ty').data(y.ticks(4)).join('text').attr('x', ml - 6).attr('y', (t) => y(t) + 3).attr('text-anchor', 'end').attr('font-size', 10).attr('fill', '#64748B').text((t) => t);
+    g.selectAll('text.tx').data(pts).join('text').attr('x', (p) => x(p.k)).attr('y', H - 5).attr('text-anchor', 'middle').attr('font-size', 10).attr('fill', '#64748B').text((p) => p.k);
+    const line = (key) => d3.line().defined((p) => isNum(p[key])).x((p) => x(p.k)).y((p) => y(p[key]));
+    g.append('path').datum(n).attr('d', line('n')).attr('fill', 'none').attr('stroke', '#38BDF8').attr('stroke-width', 1.6).attr('stroke-dasharray', '4 3');
+    g.append('path').datum(s).attr('d', line('s')).attr('fill', 'none').attr('stroke', '#F5A524').attr('stroke-width', 2);
+    g.selectAll('circle.s').data(s).join('circle').attr('cx', (p) => x(p.k)).attr('cy', (p) => y(p.s)).attr('r', 3.5).attr('fill', '#F5A524');
+    g.selectAll('circle.n').data(n).join('circle').attr('cx', (p) => x(p.k)).attr('cy', (p) => y(p.n)).attr('r', 3).attr('fill', '#38BDF8');
+    const last = s[s.length - 1];
+    g.append('text').attr('x', x(last.k) - 6).attr('y', y(last.s) - 7).attr('text-anchor', 'end').attr('font-size', 10.5).attr('fill', '#F5A524').text(Math.round(last.s));
+  }
+
+  /* ---------- analytics ---------- */
+  function leagueRows(vis) {
+    const m = new Map();
+    vis.forEach((r) => {
+      const n = (r.brlms || []).length;
+      (r.brlms || []).forEach((b) => {
+        const o = m.get(b) || { bank: b, deals: 0, full: 0, split: 0, lg: [], rn: [], ex: [] };
+        o.deals += 1; o.full += +r.issue_size_cr || 0; o.split += (+r.issue_size_cr || 0) / n;
+        if (isNum(r.listing_gain)) o.lg.push(r.listing_gain); if (isNum(r.ret_now)) o.rn.push(r.ret_now); if (isNum(r.excess_now)) o.ex.push(r.excess_now);
+        m.set(b, o);
+      });
+    });
+    return Array.from(m.values()).map((o) => ({ bank: o.bank, deals: o.deals, value: st.credit === 'full' ? o.full : o.split, avg_lg: mean(o.lg), avg_now: mean(o.rn), avg_ex: mean(o.ex) }));
+  }
+  function renderLeague(vis) {
+    const rows = leagueRows(vis);
+    const { k, dir } = st.ltSort;
+    rows.sort((a, b) => (k === 'bank' ? dir * a.bank.localeCompare(b.bank) : (!isNum(a[k]) ? 1 : !isNum(b[k]) ? -1 : dir * (a[k] - b[k]))) || b.deals - a.deals);
+    const vmax = d3.max(rows, (r) => r.value) || 1;
+    const cols = [['bank', 'Bank', ''], ['deals', 'Deals', 'r'], ['value', st.credit === 'full' ? '₹ Cr (full)' : '₹ Cr (split)', ''], ['avg_lg', 'Avg day 1', 'r'], ['avg_now', 'Avg now', 'r'], ['avg_ex', 'vs Nifty', 'r']];
+    $('#league thead').innerHTML = '<tr><th class="rk">#</th>' + cols.map(([c, l, a]) => `<th class="${a}" data-k="${c}" ${st.ltSort.k === c ? 'aria-sort="' + (dir > 0 ? 'ascending' : 'descending') + '"' : ''}><button>${l}</button></th>`).join('') + '</tr>';
+    $$('#league th[data-k]').forEach((th) => th.querySelector('button').onclick = () => { const c = th.dataset.k; st.ltSort = { k: c, dir: st.ltSort.k === c ? -st.ltSort.dir : (c === 'bank' ? 1 : -1) }; renderLeague(visibleRows()); });
+    $('#league tbody').innerHTML = rows.map((r, i) => `<tr data-b="${esc(r.bank)}" class="${st.bank === r.bank ? 'on' : ''}"><td class="rk">${i + 1}</td><td>${esc(r.bank)}</td><td class="r">${r.deals}</td>
+      <td style="white-space:nowrap"><span class="ib" style="width:${Math.max(2, r.value / vmax * 70)}px"></span>${F.cr(r.value)}</td>
+      <td class="r ${cls(r.avg_lg)}">${F.spct(r.avg_lg)}</td><td class="r ${cls(r.avg_now)}">${F.spct(r.avg_now)}</td><td class="r ${cls(r.avg_ex)}">${F.spp(r.avg_ex)}</td></tr>`).join('');
+    $$('#league tbody tr').forEach((tr) => tr.onclick = () => { st.bank = st.bank === tr.dataset.b ? '' : tr.dataset.b; syncChips(); draw(); });
+    $('#lt-note').textContent = st.credit === 'full'
+      ? 'Full credit: every BRLM on a deal is credited with the whole issue size, so the column sums to more than the money raised. Averages are simple means across that bank\'s deals.'
+      : 'Equal split: each deal\'s issue size is divided equally among its BRLMs (the usual league-table convention), so the column sums to the money raised.';
+  }
+
+  function drawScatter(vis) {
+    const box = $('#scatter'); clearSvg(box);
+    const key = 'sub_' + st.scx;
+    const pts = vis.filter((r) => isNum(r[key]) && +r[key] > 0 && isNum(r.listing_gain));
+    if (!pts.length) { box.innerHTML = '<div class="mna-empty">No points for these filters.</div>'; return; }
+    const W = Math.max(box.clientWidth, 300), H = 340, ml = 46, mb = 34;
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const xmin = Math.max(0.3, d3.min(pts, (p) => +p[key]) / 1.4), xmax = d3.max(pts, (p) => +p[key]) * 1.4;
+    const x = d3.scaleLog([xmin, xmax], [ml, W - 16]);
+    const ye = d3.extent(pts, (p) => p.listing_gain);
+    const y = d3.scaleLinear([Math.min(-10, ye[0] - 4), Math.max(20, ye[1] + 4)], [H - mb, 12]).nice();
+    const rr = d3.scaleSqrt([0, d3.max(ROWS, (r) => +r.issue_size_cr || 0)], [3, 17]);
+    const g = svg.append('g');
+    const xt = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500].filter((t) => t >= xmin && t <= xmax);
+    g.selectAll('line.gy').data(y.ticks(6)).join('line').attr('x1', ml).attr('x2', W - 14).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).attr('stroke', (t) => t === 0 ? '#475569' : '#1F2A3B');
+    g.selectAll('line.gx').data(xt).join('line').attr('y1', 12).attr('y2', H - mb).attr('x1', (t) => x(t)).attr('x2', (t) => x(t)).attr('stroke', (t) => t === 1 ? '#475569' : '#1F2A3B').attr('stroke-dasharray', (t) => t === 1 ? '3 3' : null);
+    g.selectAll('text.ty').data(y.ticks(6)).join('text').attr('x', ml - 6).attr('y', (t) => y(t) + 3).attr('text-anchor', 'end').attr('font-size', 10).attr('fill', '#64748B').text((t) => (t > 0 ? '+' : '') + t + '%');
+    g.selectAll('text.tx').data(xt).join('text').attr('x', (t) => x(t)).attr('y', H - mb + 14).attr('text-anchor', 'middle').attr('font-size', 10).attr('fill', '#64748B').text((t) => t + 'x');
+    g.append('text').attr('x', W - 16).attr('y', H - 4).attr('text-anchor', 'end').attr('font-size', 10).attr('fill', '#94A3B8').text(st.scx.toUpperCase() + ' subscription (times, log scale) →');
+    g.append('text').attr('x', ml).attr('y', 9).attr('font-size', 10).attr('fill', '#94A3B8').text('↑ Day-1 close vs issue price');
+    const tip = tipBox(box);
+    const sorted = pts.slice().sort((a, b) => (+b.issue_size_cr || 0) - (+a.issue_size_cr || 0));
+    const node = g.selectAll('g.pt').data(sorted).join('g').attr('transform', (p) => `translate(${x(+p[key])},${y(p.listing_gain)})`).style('cursor', 'pointer')
+      .on('click', (ev, p) => { st.page = 'terminal'; select(p.id, true); })
+      .on('mousemove', (ev, p) => showTip(box, tip, ev, p.company, F.x(p[key]) + ' ' + st.scx.toUpperCase() + ' · day 1 ' + F.spct(p.listing_gain) + ' · ' + F.crU(p.issue_size_cr)))
+      .on('mouseleave', () => { tip.style.display = 'none'; });
+    node.append('circle').attr('r', (p) => rr(+p.issue_size_cr || 0)).attr('fill', (p) => sc(p.sector)).attr('fill-opacity', .75)
+      .attr('stroke', (p) => p.id === st.sel ? '#E2E8F0' : '#0B0F17').attr('stroke-width', (p) => p.id === st.sel ? 2 : 1);
+    const label = new Set(sorted.slice(0, 8).map((p) => p.id).concat([st.sel]));
+    node.filter((p) => label.has(p.id)).append('text').attr('font-size', 10).attr('fill', '#E2E8F0').attr('y', 3.5).text((p) => p.short || p.company)
+      .each(function (p) { const w = this.getComputedTextLength(); const px = x(+p[key]); const off = rr(+p.issue_size_cr || 0) + 4; const right = px + off + w < W - 14; d3.select(this).attr('x', right ? off : -off).attr('text-anchor', right ? 'start' : 'end'); });
+    const c = pts.length > 3 ? spearman(pts.map((p) => +p[key]), pts.map((p) => p.listing_gain)) : null;
+    $('#sc-note').textContent = `${pts.length} IPOs · bubble size = issue size · colour = sector · click a bubble to open it.` + (isNum(c) ? ` Rank correlation (Spearman) between ${st.scx.toUpperCase()} demand and day-1 gain: ${c.toFixed(2)}.` : '');
+  }
+  function spearman(a, b) {
+    const rank = (v) => { const idx = v.map((x, i) => [x, i]).sort((p, q) => p[0] - q[0]); const r = new Array(v.length); let i = 0; while (i < idx.length) { let j = i; while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++; for (let k = i; k <= j; k++) r[idx[k][1]] = (i + j) / 2 + 1; i = j + 1; } return r; };
+    const ra = rank(a), rb = rank(b), ma = d3.mean(ra), mb = d3.mean(rb);
+    let num = 0, da = 0, db = 0; for (let i = 0; i < ra.length; i++) { num += (ra[i] - ma) * (rb[i] - mb); da += (ra[i] - ma) ** 2; db += (rb[i] - mb) ** 2; }
+    return num / Math.sqrt(da * db);
+  }
+
+  function drawCohort(vis) {
+    const box = $('#cohort'); clearSvg(box);
+    const steps = [['Day 1', 'listing_gain', null], ['1 month', 'ret_1m', 'nifty_1m'], ['3 months', 'ret_3m', 'nifty_3m'], ['To date', 'ret_now', 'nifty_now']];
+    const data = steps.map(([l, k, nk]) => {
+      const v = vis.map((r) => r[k]).filter(isNum).sort(d3.ascending);
+      return { l, n: v.length, med: median(v), q1: v.length ? d3.quantileSorted(v, .25) : null, q3: v.length ? d3.quantileSorted(v, .75) : null, nifty: nk ? median(vis.filter((r) => isNum(r[k])).map((r) => r[nk])) : 0 };
+    });
+    if (!data.some((d) => d.n)) { box.innerHTML = '<div class="mna-empty">Price history not refreshed yet.</div>'; return; }
+    const W = Math.max(box.clientWidth, 280), H = 260, ml = 44, mb = 34;
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const x = d3.scaleBand(data.map((d) => d.l), [ml, W - 10]).padding(0.35);
+    const vals = data.flatMap((d) => [d.q1, d.q3, d.med, d.nifty]).filter(isNum);
+    const y = d3.scaleLinear([Math.min(0, d3.min(vals)) - 3, Math.max(0, d3.max(vals)) + 5], [H - mb, 10]).nice();
+    const g = svg.append('g');
+    g.selectAll('line.gy').data(y.ticks(5)).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).attr('stroke', (t) => t === 0 ? '#475569' : '#1F2A3B');
+    g.selectAll('text.ty').data(y.ticks(5)).join('text').attr('x', ml - 6).attr('y', (t) => y(t) + 3).attr('text-anchor', 'end').attr('font-size', 10).attr('fill', '#64748B').text((t) => (t > 0 ? '+' : '') + t + '%');
+    g.selectAll('text.tx').data(data).join('text').attr('x', (d) => x(d.l) + x.bandwidth() / 2).attr('y', H - mb + 14).attr('text-anchor', 'middle').attr('font-size', 10.5).attr('fill', '#94A3B8').text((d) => d.l);
+    g.selectAll('text.tn').data(data).join('text').attr('x', (d) => x(d.l) + x.bandwidth() / 2).attr('y', H - mb + 26).attr('text-anchor', 'middle').attr('font-size', 9.5).attr('fill', '#64748B').text((d) => 'n=' + d.n);
+    const bw = x.bandwidth();
+    g.selectAll('rect.iqr').data(data.filter((d) => isNum(d.q1))).join('rect').attr('x', (d) => x(d.l)).attr('width', bw * 0.62).attr('y', (d) => y(d.q3)).attr('height', (d) => Math.max(1, y(d.q1) - y(d.q3))).attr('fill', 'rgba(245,165,36,.22)');
+    g.selectAll('line.med').data(data.filter((d) => isNum(d.med))).join('line').attr('x1', (d) => x(d.l)).attr('x2', (d) => x(d.l) + bw * 0.62).attr('y1', (d) => y(d.med)).attr('y2', (d) => y(d.med)).attr('stroke', '#F5A524').attr('stroke-width', 2.5);
+    g.selectAll('text.mv').data(data.filter((d) => isNum(d.med))).join('text').attr('x', (d) => x(d.l) + bw * 0.31).attr('y', (d) => y(d.med) - 5).attr('text-anchor', 'middle').attr('font-size', 10.5).attr('fill', '#F5A524').text((d) => F.spct(d.med));
+    const nd = data.filter((d) => isNum(d.nifty) && d.l !== 'Day 1');
+    g.selectAll('rect.nf').data(nd).join('rect').attr('x', (d) => x(d.l) + bw * 0.7).attr('width', bw * 0.3).attr('y', (d) => Math.min(y(d.nifty), y(0))).attr('height', (d) => Math.max(1, Math.abs(y(d.nifty) - y(0)))).attr('fill', '#38BDF8').attr('fill-opacity', .8);
+    g.selectAll('text.nv').data(nd).join('text').attr('x', (d) => x(d.l) + bw * 0.85).attr('y', (d) => (d.nifty >= 0 ? y(d.nifty) - 4 : y(d.nifty) + 11)).attr('text-anchor', 'middle').attr('font-size', 9.5).attr('fill', '#38BDF8').text((d) => F.spct(d.nifty));
+  }
+
+  function drawExcess(vis) {
+    const box = $('#excess'); clearSvg(box);
+    const pts = vis.filter((r) => isNum(r.excess_now)).sort((a, b) => b.excess_now - a.excess_now);
+    if (!pts.length) { box.innerHTML = '<div class="mna-empty">Price history not refreshed yet.</div>'; return; }
+    const rowH = 15, W = Math.max(box.clientWidth, 280), H = pts.length * rowH + 26, ml = 110;
+    box.style.maxHeight = '420px'; box.style.overflowY = 'auto';
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const ext = d3.extent(pts, (p) => p.excess_now);
+    const x = d3.scaleLinear([Math.min(0, ext[0]), Math.max(0, ext[1])], [ml, W - 52]).nice();
+    const g = svg.append('g');
+    g.selectAll('line.gx').data(x.ticks(5)).join('line').attr('x1', (t) => x(t)).attr('x2', (t) => x(t)).attr('y1', 14).attr('y2', H).attr('stroke', (t) => t === 0 ? '#475569' : '#1F2A3B');
+    g.selectAll('text.tx').data(x.ticks(5)).join('text').attr('x', (t) => x(t)).attr('y', 10).attr('text-anchor', 'middle').attr('font-size', 9.5).attr('fill', '#64748B').text((t) => (t > 0 ? '+' : '') + t + 'pp');
+    const tip = tipBox(box);
+    const row = g.selectAll('g.r').data(pts).join('g').attr('transform', (p, i) => `translate(0,${18 + i * rowH})`).style('cursor', 'pointer')
+      .on('click', (ev, p) => { st.page = 'terminal'; select(p.id, true); })
+      .on('mousemove', (ev, p) => showTip(box, tip, ev, p.company, 'Since issue ' + F.spct(p.ret_now) + ' · Nifty ' + F.spct(p.nifty_now) + ' · gap ' + F.spp(p.excess_now)))
+      .on('mouseleave', () => { tip.style.display = 'none'; });
+    row.append('text').attr('x', ml - 6).attr('y', rowH / 2 + 1).attr('text-anchor', 'end').attr('font-size', 10).attr('fill', (p) => p.id === st.sel ? '#F5A524' : '#94A3B8').text((p) => { const s = p.short || p.company; return s.length > 16 ? s.slice(0, 15) + '…' : s; });
+    row.append('rect').attr('x', (p) => Math.min(x(0), x(p.excess_now))).attr('y', 2).attr('height', rowH - 5).attr('width', (p) => Math.max(1, Math.abs(x(p.excess_now) - x(0)))).attr('fill', (p) => p.excess_now >= 0 ? '#34D399' : '#F87171').attr('fill-opacity', (p) => p.id === st.sel ? 1 : .75);
+    row.append('text').attr('x', (p) => p.excess_now >= 0 ? x(p.excess_now) + 4 : x(0) + 4).attr('y', rowH / 2 + 1).attr('font-size', 9.5).attr('fill', '#64748B').text((p) => F.spp(p.excess_now));
+  }
+
+  function renderSectors(vis) {
+    const rows = d3.rollups(vis, (v) => ({ n: v.length, cr: d3.sum(v, (r) => +r.issue_size_cr || 0), ofs: d3.sum(v, (r) => +r.ofs_cr || 0), lg: mean(v.map((r) => r.listing_gain)), now: mean(v.map((r) => r.ret_now)), ex: mean(v.map((r) => r.excess_now)) }), (r) => r.sector)
+      .map(([s, o]) => ({ s, ...o })).sort((a, b) => b.cr - a.cr);
+    const tot = d3.sum(rows, (r) => r.cr) || 1, mx = d3.max(rows, (r) => r.cr) || 1;
+    $('#sectors tbody').innerHTML = rows.map((r) => `<tr data-s="${esc(r.s)}" style="cursor:pointer" class="${st.sector.has(r.s) ? 'hl' : ''}"><td style="border-left:3px solid ${sc(r.s)};font-weight:600">${esc(r.s)}</td><td class="r">${r.n}</td>
+      <td style="white-space:nowrap"><span class="pbar"><i style="width:${r.cr / mx * 100}%;background:${sc(r.s)}"></i></span>${F.cr(r.cr)} <span class="na">${F.pct0(r.cr / tot * 100)}</span></td>
+      <td class="r">${F.pct0(r.cr ? r.ofs / r.cr * 100 : null)}</td><td class="r ${cls(r.lg)}">${F.spct(r.lg)}</td><td class="r ${cls(r.now)}">${F.spct(r.now)}</td><td class="r ${cls(r.ex)}">${F.spp(r.ex)}</td></tr>`).join('');
+    $$('#sectors tbody tr').forEach((tr) => tr.onclick = () => { const s = tr.dataset.s; st.sector.has(s) ? st.sector.delete(s) : st.sector.add(s); syncChips(); draw(); });
+  }
+
+  function drawMix(vis) {
+    const box = $('#mix'); clearSvg(box);
+    const qs = d3.rollups(vis.filter((r) => r.quarter), (v) => ({ fresh: d3.sum(v, (r) => +r.fresh_issue_cr || 0), ofs: d3.sum(v, (r) => +r.ofs_cr || 0), n: v.length }), (r) => r.quarter).sort((a, b) => a[0].localeCompare(b[0]));
+    if (!qs.length) { box.innerHTML = '<div class="mna-empty">No data.</div>'; return; }
+    const allQ = []; { const [y0, q0] = qs[0][0].split('-Q').map(Number); const [y1, q1] = qs[qs.length - 1][0].split('-Q').map(Number); for (let y = y0, q = q0; y < y1 || (y === y1 && q <= q1); q === 4 ? (y++, q = 1) : q++) allQ.push(y + '-Q' + q); }
+    const m = new Map(qs); const data = allQ.map((q) => ({ q, ...(m.get(q) || { fresh: 0, ofs: 0, n: 0 }) }));
+    const W = Math.max(box.clientWidth, 280), H = 280, ml = 52, mb = 40;
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const x = d3.scaleBand(data.map((d) => d.q), [ml, W - 8]).padding(0.28);
+    const y = d3.scaleLinear([0, d3.max(data, (d) => d.fresh + d.ofs) * 1.12 || 1], [H - mb, 14]).nice();
+    const g = svg.append('g');
+    g.selectAll('line.gy').data(y.ticks(5)).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).attr('stroke', '#1F2A3B');
+    g.selectAll('text.ty').data(y.ticks(5)).join('text').attr('x', ml - 6).attr('y', (t) => y(t) + 3).attr('text-anchor', 'end').attr('font-size', 10).attr('fill', '#64748B').text((t) => t >= 1000 ? inr.format(t / 1000) + 'k' : t);
+    g.selectAll('text.tx').data(data).join('text').attr('x', (d) => x(d.q) + x.bandwidth() / 2).attr('y', H - mb + 14).attr('text-anchor', 'middle').attr('font-size', 10).attr('fill', '#94A3B8').text((d) => "Q" + d.q.slice(-1) + " '" + d.q.slice(2, 4));
+    g.selectAll('text.tn').data(data).join('text').attr('x', (d) => x(d.q) + x.bandwidth() / 2).attr('y', H - mb + 26).attr('text-anchor', 'middle').attr('font-size', 9.5).attr('fill', '#64748B').text((d) => d.n + ' IPO' + (d.n === 1 ? '' : 's'));
+    const tip = tipBox(box);
+    const grp = g.selectAll('g.b').data(data).join('g')
+      .on('mousemove', (ev, d) => showTip(box, tip, ev, d.q.replace('-', ' ') + ' · ' + d.n + ' IPOs', 'Fresh ' + F.crU(d.fresh) + ' · OFS ' + F.crU(d.ofs)))
+      .on('mouseleave', () => { tip.style.display = 'none'; });
+    grp.append('rect').attr('x', (d) => x(d.q)).attr('width', x.bandwidth()).attr('y', (d) => y(d.fresh)).attr('height', (d) => y(0) - y(d.fresh)).attr('fill', '#34D399').attr('fill-opacity', .85);
+    grp.append('rect').attr('x', (d) => x(d.q)).attr('width', x.bandwidth()).attr('y', (d) => y(d.fresh + d.ofs)).attr('height', (d) => y(d.fresh) - y(d.fresh + d.ofs)).attr('fill', '#F5A524').attr('fill-opacity', .85);
+    grp.filter((d) => d.fresh + d.ofs > 0).append('text').attr('x', (d) => x(d.q) + x.bandwidth() / 2).attr('y', (d) => y(d.fresh + d.ofs) - 4).attr('text-anchor', 'middle').attr('font-size', 10).attr('fill', '#E2E8F0').text((d) => Math.round(d.ofs / (d.fresh + d.ofs) * 100) + '%');
+  }
+
+  /* ---------- pipeline ---------- */
+  function renderPipeline() {
+    const up = $('#upcoming'), ap = $('#approvals tbody');
+    if (!PL) { up.innerHTML = '<div class="mna-empty">Pipeline file not loaded.</div>'; ap.innerHTML = ''; return; }
+    $('#pl-note').textContent = 'As of ' + F.date(PL.as_of) + ' · amber = bidding or listing within 7 days of that date';
+    const ref = new Date(PL.as_of);
+    up.innerHTML = (PL.upcoming || []).map((u) => {
+      const key = u.listing_date || u.close || u.open; const soon = key && (new Date(key) - ref) / 864e5 <= 7;
+      return `<div class="mna-catcard ${soon ? 'soon' : ''}"><span class="d">${u.open && u.close ? F.date(u.open) + ' → ' + F.date(u.close) : u.open ? 'Opens ' + F.date(u.open) : u.listing_date ? 'Bid dates not shown' : 'Dates TBA'}</span>
+        <span class="w">${esc(u.company)}</span>
+        <span class="e">${u.price_band ? 'Band ' + esc(u.price_band) + '<br>' : ''}${isNum(u.size_cr) ? 'Size ' + F.crU(u.size_cr) + '<br>' : ''}${u.listing_date ? 'Lists ' + F.date(u.listing_date) : ''}${u.brlms ? '<br>' + esc(u.brlms) : ''}</span>
+        <span class="t">${esc(u.status || 'Upcoming')}</span>${u.source ? `<a class="e" href="${esc(u.source)}" target="_blank" rel="noopener">source</a>` : ''}</div>`;
+    }).join('') + ((PL.tba || []).length ? `<div class="mna-catcard"><span class="d">Reported, no dates yet</span><span class="e">${esc(PL.tba.join(' · '))}</span></div>` : '') || '<div class="mna-empty">Nothing on the calendar.</div>';
+    ap.innerHTML = (PL.filings || []).map((f) => `<tr><td>${esc(f.company)}${f.note ? '<span class="sub">' + esc(f.note) + '</span>' : ''}</td><td class="t">${esc(f.stage)}</td><td>${F.date(f.date)}</td><td class="r">${isNum(f.size_cr) ? F.crU(f.size_cr) : '<span class="na">' + esc(f.size_text || '—') + '</span>'}</td><td class="t">${f.source ? `<a href="${esc(f.source)}" target="_blank" rel="noopener">${esc(f.source_label || 'SEBI')}</a>` : ''}</td></tr>`).join('');
+  }
+
+  /* ---------- method ---------- */
+  function renderMethod() {
+    const m = DB.method || {};
+    $('#method').innerHTML = (m.sections || []).map((s) => `<div class="mna-block"><h3>${esc(s.title)}</h3>${(s.paras || []).map((p) => `<p>${esc(p)}</p>`).join('')}${s.list ? '<ul>' + s.list.map((l) => `<li>${esc(l)}</li>`).join('') + '</ul>' : ''}</div>`).join('');
+    $('#foot').innerHTML = `<b>Multiverse IPO Desk</b> by The Market Multiverse. ${esc(m.footer || '')} Prices: ${esc((PX && PX.source) || 'not yet refreshed')}. Not investment advice.`;
+  }
+
+  /* ---------- draw ---------- */
+  function draw() {
+    if (!DB) return;
+    $$('.mna-page-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.page === st.page)));
+    $$('[data-pg]').forEach((s) => s.hidden = s.dataset.pg !== st.page);
+    $('#cmd').hidden = st.page === 'pipeline' || st.page === 'method';
+    const vis = visibleRows();
+    $('#count').textContent = vis.length + ' of ' + ROWS.length + ' IPOs';
+    renderKpis(vis);
+    if (st.page === 'terminal') { renderMaster(vis); renderDetail(); }
+    if (st.page === 'analytics') { renderLeague(vis); drawScatter(vis); drawCohort(vis); drawExcess(vis); renderSectors(vis); drawMix(vis); }
+    if (st.page === 'pipeline') renderPipeline();
+  }
+})();
+</script>
+</body>
+</html>

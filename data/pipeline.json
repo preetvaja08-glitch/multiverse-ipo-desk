@@ -1,0 +1,248 @@
+{
+ "as_of": "2026-12-08",
+ "note": "Mainboard only. Upcoming dates and bands are from the RHP on SEBI where linked; otherwise from Chittorgarh's mainboard IPO calendar and Zerodha's IPO page, cross-read on 8 Dec 2026. Blank means not yet announced.",
+ "upcoming": [
+  {
+   "company": "Matangi Rubber",
+   "listing_date": "2026-12-08",
+   "status": "Listing today",
+   "source": "https://www.sebi.gov.in/filings/public-issues/nov-2026/matangi-rubber-limited-rhp_105931.html"
+  },
+  {
+   "company": "Monomark Engineering India",
+   "listing_date": "2026-12-09",
+   "status": "Allotted, awaiting listing",
+   "source": "https://www.sebi.gov.in/filings/public-issues/nov-2026/monomark-engineering-india-limited-rhp_105932.html"
+  },
+  {
+   "company": "Swara Baby Products",
+   "listing_date": "2026-12-09",
+   "status": "Allotted, awaiting listing",
+   "source": "https://www.sebi.gov.in/filings/public-issues/nov-2026/swara-baby-products-limited-rhp_103317.html"
+  },
+  {
+   "company": "Encube Ethicals",
+   "open": "2026-12-03",
+   "close": "2026-12-07",
+   "listing_date": "2026-12-10",
+   "price_band": "₹625–657",
+   "size_cr": 2830.79,
+   "brlms": "JM Financial",
+   "status": "Closed · 100% OFS · anchor ₹846.60 Cr",
+   "source": "https://www.sebi.gov.in/filings/public-issues/nov-2026/encube-ethicals-limited-rhp_103861.html"
+  },
+  {
+   "company": "Integris Medtech",
+   "listing_date": "2026-12-11",
+   "size_cr": 1112.6,
+   "status": "RHP filed",
+   "source": "https://www.sebi.gov.in/filings/public-issues/nov-2026/integris-medtech-limited-rhp_98912.html"
+  },
+  {
+   "company": "InCred Holdings",
+   "open": "2026-12-09",
+   "close": "2026-12-11",
+   "listing_date": "2026-12-16",
+   "price_band": "₹123–130",
+   "size_cr": 1494,
+   "status": "Opens tomorrow",
+   "source": "https://www.chittorgarh.com/report/mainboard-ipo-list-in-india-bse-nse/83/"
+  },
+  {
+   "company": "Veritas Finance",
+   "open": "2026-12-09",
+   "close": "2026-12-11",
+   "price_band": "₹333–351",
+   "status": "Opens tomorrow",
+   "source": "https://www.chittorgarh.com/report/mainboard-ipo-list-in-india-bse-nse/83/"
+  },
+  {
+   "company": "Atomberg Technologies",
+   "open": "2026-12-11",
+   "status": "RHP filed",
+   "source": "https://www.sebi.gov.in/filings/public-issues/dec-2026/atomberg-technologies-limited-rhp_91873.html"
+  },
+  {
+   "company": "Milestone Gears",
+   "listing_date": "2026-12-15",
+   "status": "Upcoming",
+   "source": "https://www.chittorgarh.com/report/mainboard-ipo-list-in-india-bse-nse/83/"
+  },
+  {
+   "company": "Social Worth Technologies",
+   "listing_date": "2026-12-17",
+   "size_cr": 1418.8,
+   "status": "Upcoming",
+   "source": "https://www.chittorgarh.com/report/mainboard-ipo-list-in-india-bse-nse/83/"
+  },
+  {
+   "company": "Lalbaba Engineering",
+   "listing_date": "2026-12-17",
+   "status": "Upcoming",
+   "source": "https://www.chittorgarh.com/report/mainboard-ipo-list-in-india-bse-nse/83/"
+  },
+  {
+   "company": "Oravel Stays (OYO)",
+   "listing_date": "2026-12-18",
+   "size_cr": 3350,
+   "status": "RHP filed",
+   "source": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oravel-stays-limited-rhp_106105.html"
+  }
+ ],
+ "filings": [
+  {
+   "company": "Gemini Edibles & Fats India",
+   "stage": "SEBI observations issued",
+   "date": "2026-11-24",
+   "size_text": "OFS only",
+   "note": "Filed 22 Aug 2026 · BRLM Motilal Oswal",
+   "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796386621783.pdf",
+   "source_label": "SEBI status, 4 Dec"
+  },
+  {
+   "company": "Madhur Iron & Steel India",
+   "stage": "SEBI observations issued",
+   "date": "2026-12-02",
+   "size_text": "Fresh issue only",
+   "note": "Filed 17 Sep 2026 · BRLM Share India Capital",
+   "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796386621783.pdf",
+   "source_label": "SEBI status, 4 Dec"
+  },
+  {
+   "company": "Svatantra Microfin",
+   "stage": "SEBI observations issued",
+   "date": "2026-11-27",
+   "size_cr": 3000,
+   "note": "Size approximate, as reported",
+   "source": "https://www.businesstoday.in/markets/ipo-corner/story/sebi-approves-8-ipo-svatantra-microfin-sterlite-electric-nobel-hygiene-mp-steel-4-others-get-nod-570048-2026-11-28",
+   "source_label": "Business Today"
+  },
+  {
+   "company": "Sterlite Electric",
+   "stage": "SEBI observations issued",
+   "date": "2026-11-27",
+   "note": "Observation dated 26–27 Nov 2026",
+   "source": "https://www.businesstoday.in/markets/ipo-corner/story/sebi-approves-8-ipo-svatantra-microfin-sterlite-electric-nobel-hygiene-mp-steel-4-others-get-nod-570048-2026-11-28",
+   "source_label": "Business Today"
+  },
+  {
+   "company": "Nobel Hygiene",
+   "stage": "SEBI observations issued",
+   "date": "2026-11-27",
+   "note": "Observation dated 26–27 Nov 2026",
+   "source": "https://www.businesstoday.in/markets/ipo-corner/story/sebi-approves-8-ipo-svatantra-microfin-sterlite-electric-nobel-hygiene-mp-steel-4-others-get-nod-570048-2026-11-28",
+   "source_label": "Business Today"
+  },
+  {
+   "company": "MP Steel",
+   "stage": "SEBI observations issued",
+   "date": "2026-11-27",
+   "note": "Observation dated 26–27 Nov 2026",
+   "source": "https://www.businesstoday.in/markets/ipo-corner/story/sebi-approves-8-ipo-svatantra-microfin-sterlite-electric-nobel-hygiene-mp-steel-4-others-get-nod-570048-2026-11-28",
+   "source_label": "Business Today"
+  },
+  {
+   "company": "Beauty Garage",
+   "stage": "SEBI observations issued",
+   "date": "2026-11-27",
+   "note": "Observation dated 26–27 Nov 2026",
+   "source": "https://www.businesstoday.in/markets/ipo-corner/story/sebi-approves-8-ipo-svatantra-microfin-sterlite-electric-nobel-hygiene-mp-steel-4-others-get-nod-570048-2026-11-28",
+   "source_label": "Business Today"
+  },
+  {
+   "company": "Emerald Jewel",
+   "stage": "SEBI observations issued",
+   "date": "2026-11-27",
+   "note": "Observation dated 26–27 Nov 2026",
+   "source": "https://www.businesstoday.in/markets/ipo-corner/story/sebi-approves-8-ipo-svatantra-microfin-sterlite-electric-nobel-hygiene-mp-steel-4-others-get-nod-570048-2026-11-28",
+   "source_label": "Business Today"
+  },
+  {
+   "company": "Gaurik Fashions",
+   "stage": "SEBI observations issued",
+   "date": "2026-11-27",
+   "note": "Observation dated 26–27 Nov 2026",
+   "source": "https://www.businesstoday.in/markets/ipo-corner/story/sebi-approves-8-ipo-svatantra-microfin-sterlite-electric-nobel-hygiene-mp-steel-4-others-get-nod-570048-2026-11-28",
+   "source_label": "Business Today"
+  },
+  {
+   "company": "Kataria Dhulchand Pannalal Jewellers",
+   "stage": "SEBI observations issued",
+   "date": "2026-11-27",
+   "note": "Observation dated 26–27 Nov 2026",
+   "source": "https://www.businesstoday.in/markets/ipo-corner/story/sebi-approves-8-ipo-svatantra-microfin-sterlite-electric-nobel-hygiene-mp-steel-4-others-get-nod-570048-2026-11-28",
+   "source_label": "Business Today"
+  },
+  {
+   "company": "Muthoot Fincorp",
+   "stage": "DRHP under SEBI review",
+   "date": "2026-08-13",
+   "note": "BRLM Kotak · date is the filing date",
+   "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796386621783.pdf",
+   "source_label": "SEBI status, 4 Dec"
+  },
+  {
+   "company": "Tablespace",
+   "stage": "DRHP under SEBI review",
+   "date": null,
+   "note": "BRLM Axis",
+   "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796386621783.pdf",
+   "source_label": "SEBI status, 4 Dec"
+  },
+  {
+   "company": "Knack Global",
+   "stage": "DRHP under SEBI review",
+   "date": null,
+   "note": "BRLM JM Financial",
+   "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796386621783.pdf",
+   "source_label": "SEBI status, 4 Dec"
+  },
+  {
+   "company": "Course5 Intelligence",
+   "stage": "DRHP under SEBI review",
+   "date": null,
+   "note": "",
+   "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796386621783.pdf",
+   "source_label": "SEBI status, 4 Dec"
+  },
+  {
+   "company": "Innoterra",
+   "stage": "DRHP under SEBI review",
+   "date": null,
+   "note": "",
+   "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796386621783.pdf",
+   "source_label": "SEBI status, 4 Dec"
+  },
+  {
+   "company": "Bvishal Oil & Energy",
+   "stage": "Withdrawn",
+   "date": "2026-11-27",
+   "source": "https://www.businesstoday.in/markets/ipo-corner/story/sebi-approves-8-ipo-svatantra-microfin-sterlite-electric-nobel-hygiene-mp-steel-4-others-get-nod-570048-2026-11-28",
+   "source_label": "Business Today"
+  },
+  {
+   "company": "Pentacle Consultants",
+   "stage": "Withdrawn",
+   "date": "2026-11-27",
+   "source": "https://www.businesstoday.in/markets/ipo-corner/story/sebi-approves-8-ipo-svatantra-microfin-sterlite-electric-nobel-hygiene-mp-steel-4-others-get-nod-570048-2026-11-28",
+   "source_label": "Business Today"
+  }
+ ],
+ "tba": [
+  "Casagrand",
+  "Acko",
+  "Parle",
+  "MakeMyTrip",
+  "boAt",
+  "Zepto",
+  "PhonePe",
+  "Cult.fit",
+  "KUKU",
+  "Tata Sons",
+  "Upstox",
+  "Inox Clean",
+  "Avaada",
+  "JSW One",
+  "Carlsberg India"
+ ]
+}
