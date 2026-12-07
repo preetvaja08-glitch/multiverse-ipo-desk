@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-08",
+ "as_of": "2026-12-07",
  "prices_as_of": "2026-12-04",
  "source": "Yahoo Finance chart API (backup source: NSE blocks automated access). Daily closes, NSE listing (.NS); BSE (.BO) only where an IPO has no NSE symbol",
  "nifty": {
@@ -281,12 +281,12 @@
   "3247": {
    "symbol": "MAHACOAL.NS",
    "first_close": {
-    "date": "2026-11-27",
-    "close": 132.5
+    "date": "2026-12-07",
+    "close": 136.04
    },
    "last": {
-    "date": "2026-12-04",
-    "close": 135.1
+    "date": "2026-12-07",
+    "close": 136.04
    },
    "nifty_base": {
     "date": "2026-11-26",
