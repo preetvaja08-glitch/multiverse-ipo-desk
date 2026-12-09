@@ -1,10 +1,12 @@
 name: Daily price refresh
 
-# Runs after Indian market close on weekdays (NSE closes 15:30 IST).
-# 12:30 UTC = 18:00 IST. "workflow_dispatch" adds a manual "Run workflow" button.
+# Runs the morning after each trading day, Tuesday to Saturday.
+# 02:00 UTC = 07:30 IST. By then Yahoo has posted the previous day's closes, and
+# GitHub's habit of starting scheduled jobs late doesn't push it past the next close.
+# "workflow_dispatch" adds a manual "Run workflow" button.
 on:
   schedule:
-    - cron: "30 12 * * 1-5"
+    - cron: "0 2 * * 2-6"
   workflow_dispatch:
 
 permissions:

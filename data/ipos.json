@@ -16,7 +16,7 @@
      "Issue size, fresh issue / OFS split, price band, issue price, anchor book, BRLMs and listing-day open/close: Chittorgarh IPO pages, cross-checked against the exchange allotment advert and the prospectus. Each IPO links its own sources.",
      "Subscription: the basis-of-allotment advert each issuer files on NSE. These are bids before technical rejections. 'Overall' excludes the anchor book, so it is comparable across deals. NII combines the ₹2–10 lakh and above-₹10 lakh buckets (shares bid ÷ shares reserved).",
      "Valuation: copied exactly from the 'Basis for Offer Price' section of the offer document. That means the issuer's P/E at the upper end of the band and the listed peers' P/E range. Where the RHP prints the issuer's P/E as a blank [●], the filled-in figure comes from the price-band advert or the final prospectus. Each figure is cited with its document and page.",
-     "Prices: Yahoo Finance daily closes, used as a labelled backup because NSE and BSE do not offer a free bulk feed. They are refreshed each weekday after the close by a GitHub Action, which stops and writes nothing if any number would go missing."
+     "Prices: Yahoo Finance daily closes, used as a labelled backup because NSE and BSE do not offer a free bulk feed. They are refreshed the morning after each trading day by a GitHub Action, which stops and writes nothing if any number would go missing."
     ]
    },
    {

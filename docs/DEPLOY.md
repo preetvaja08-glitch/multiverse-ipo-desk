@@ -41,7 +41,7 @@ The refresh runs on GitHub's computers and needs permission to save the new pric
 4. Click **Daily price refresh** on the left, then **Run workflow**. After about a minute you should see a green tick.
    - A red cross means the run found a problem and deliberately saved nothing. Click into it, and the last lines say which stock or number failed. Your live site keeps showing the last good data.
 
-After this, it runs automatically at 6 pm IST every weekday.
+After this, it runs automatically at 7:30 am IST, Tuesday to Saturday, picking up the previous trading day's closing prices.
 
 ## 3. Connect Netlify
 
@@ -54,7 +54,7 @@ From now on, every time the daily refresh saves new prices to GitHub, Netlify re
 
 ## 4. Updating the data by hand
 
-- **New IPO:** copy one record in `data/ipos.json`, fill in the fields (leave anything unverified as `null` and add a line to `flags`), then commit and push. The refresh fills in prices the next weekday, or you can run it from the Actions tab straight away.
+- **New IPO:** copy one record in `data/ipos.json`, fill in the fields (leave anything unverified as `null` and add a line to `flags`), then commit and push. The refresh fills in prices the next morning, or you can run it from the Actions tab straight away.
 - **Pipeline:** edit `data/pipeline.json` and bump its `as_of` date.
 - **Data as-of date:** this is `as_of` at the top of `data/ipos.json`. Change it whenever you edit records. The price date updates itself.
 
