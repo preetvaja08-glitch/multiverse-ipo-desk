@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-11",
+ "as_of": "2026-12-12",
  "prices_as_of": "2026-12-11",
  "source": "Yahoo Finance chart API (backup source: NSE blocks automated access). Daily closes, NSE listing (.NS); BSE (.BO) only where an IPO has no NSE symbol",
  "nifty": {
@@ -282,11 +282,11 @@
    "symbol": "MAHACOAL.NS",
    "first_close": {
     "date": "2026-12-11",
-    "close": 135.33
+    "close": 135.26
    },
    "last": {
     "date": "2026-12-11",
-    "close": 135.33
+    "close": 135.26
    },
    "nifty_base": {
     "date": "2026-11-26",
@@ -444,8 +444,8 @@
   "3091": {
    "symbol": "ZETWERK.NS",
    "first_close": {
-    "date": "2026-12-11",
-    "close": 226.93
+    "date": "2026-10-23",
+    "close": 138.25
    },
    "last": {
     "date": "2026-12-11",
@@ -460,8 +460,8 @@
     "close": 25921.8
    },
    "m1": {
-    "date": "2026-12-11",
-    "close": 226.93
+    "date": "2026-11-23",
+    "close": 181.92
    },
    "nifty_m1": {
     "date": "2026-11-23",
@@ -1068,8 +1068,8 @@
   "2861": {
    "symbol": "BONFIG.NS",
    "first_close": {
-    "date": "2026-12-11",
-    "close": 773.25
+    "date": "2026-10-23",
+    "close": 574.5
    },
    "last": {
     "date": "2026-12-11",
@@ -1084,8 +1084,8 @@
     "close": 25921.8
    },
    "m1": {
-    "date": "2026-12-11",
-    "close": 773.25
+    "date": "2026-11-23",
+    "close": 825.5
    },
    "nifty_m1": {
     "date": "2026-11-23",
@@ -1202,8 +1202,8 @@
   "2647": {
    "symbol": "ELEVATE.NS",
    "first_close": {
-    "date": "2026-12-11",
-    "close": 303.65
+    "date": "2026-09-30",
+    "close": 322.95
    },
    "last": {
     "date": "2026-12-11",
@@ -1218,8 +1218,8 @@
     "close": 25921.8
    },
    "m1": {
-    "date": "2026-12-11",
-    "close": 303.65
+    "date": "2026-10-30",
+    "close": 289.6
    },
    "nifty_m1": {
     "date": "2026-10-30",
